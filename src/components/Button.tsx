@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useId, type ComponentPropsWithoutRef } from "react";
 
 export type ButtonProps = Omit<ComponentPropsWithoutRef<"button">, "disabled"> & {
@@ -13,6 +14,8 @@ export type ButtonProps = Omit<ComponentPropsWithoutRef<"button">, "disabled"> &
   arrow?: boolean;
   /** Розтягує кнопку на всю ширину контейнера. Ширину задає контейнер. */
   fullWidth?: boolean;
+  /** Якщо задано, кнопка стає посиланням (перехід на сторінку чи якір на секцію). Вимкнена кнопка лишається кнопкою. */
+  href?: string;
 };
 
 const base =
@@ -43,6 +46,7 @@ export function Button({
   disabledReason,
   arrow = false,
   fullWidth = false,
+  href,
   className = "",
   children,
   onClick,
@@ -52,6 +56,29 @@ export function Button({
   const reasonId = useId();
   const hasReason = disabled && Boolean(disabledReason);
 
+  const classes = `${base} ${arrow ? "justify-between" : "justify-center"} ${fullWidth ? "w-full" : ""} ${sizes[size]} ${disabled ? disabledStyle : variants[variant]} ${className}`.trim();
+  const icon = arrow && (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      className={`${iconSizes[size]} shrink-0`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    >
+      <path d="M4 12 12 4M5.5 4H12v6.5" />
+    </svg>
+  );
+
+  if (href && !disabled) {
+    return (
+      <Link href={href} className={classes}>
+        {children}
+        {icon}
+      </Link>
+    );
+  }
+
   return (
     <>
       <button
@@ -60,21 +87,10 @@ export function Button({
         aria-disabled={disabled || undefined}
         aria-describedby={hasReason ? reasonId : rest["aria-describedby"]}
         onClick={disabled ? (event) => event.preventDefault() : onClick}
-        className={`${base} ${arrow ? "justify-between" : "justify-center"} ${fullWidth ? "w-full" : ""} ${sizes[size]} ${disabled ? disabledStyle : variants[variant]} ${className}`.trim()}
+        className={classes}
       >
         {children}
-        {arrow && (
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            className={`${iconSizes[size]} shrink-0`}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          >
-            <path d="M4 12 12 4M5.5 4H12v6.5" />
-          </svg>
-        )}
+        {icon}
       </button>
       {hasReason && (
         <span id={reasonId} className="sr-only">
