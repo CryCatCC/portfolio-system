@@ -11,6 +11,12 @@ export default defineMain({
     "@storybook/addon-docs"
   ],
   "framework": "@storybook/nextjs-vite",
+  core: {
+    builder: {
+      name: "@storybook/builder-vite",
+      options: { viteConfigPath: ".storybook/vite.config.ts" },
+    },
+  },
   viteFinal: async (config) => {
     config.plugins = [...(config.plugins ?? []), tailwindcss()];
     return config;
