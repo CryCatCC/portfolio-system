@@ -10,7 +10,7 @@ export type FieldProps = Omit<ComponentPropsWithoutRef<"input">, "id"> & {
 };
 
 const input =
-  "w-full border bg-surface px-4 py-3 rounded-control text-body text-ink placeholder:text-ink-muted transition-colors focus:outline-2 focus:outline-offset-2 focus:outline-accent disabled:cursor-not-allowed disabled:border-line disabled:bg-canvas disabled:text-ink-muted";
+  "w-full border bg-surface px-4 py-3 rounded-control text-body text-ink placeholder:text-ink-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:border-line disabled:bg-canvas disabled:text-ink-muted";
 
 const borderDefault = "border-ink-muted hover:border-ink";
 const borderError = "border-danger";

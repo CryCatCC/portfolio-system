@@ -9,6 +9,10 @@ export type BookmarkItem = {
   href: string;
   /** Колір закладки: `line` для About і Contact, решта для проєктів. */
   tone: BookmarkTone;
+  /** Вимикає закладку через `aria-disabled`: вона лишається в порядку Tab, але нікуди не веде. */
+  disabled?: boolean;
+  /** Пояснення, чому закладка недоступна. Читається скрінрідером через `aria-describedby`. */
+  disabledReason?: string;
 };
 
 export type BookmarksProps = {
@@ -38,15 +42,35 @@ export function Bookmarks({ items, activeHref, label = "Sections", className = "
       <ul className="flex h-11 items-end gap-2">
         {items.map((item) => {
           const active = item.href === activeHref;
+          const reasonId = `${item.href.replace(/[^a-z0-9]/gi, "")}-reason`;
           return (
             <li key={item.href} className="shrink-0 grow">
-              <Link
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={`${base} ${active ? "pt-4" : "pt-2 hover:pt-3"} ${tones[item.tone]}`}
-              >
-                {item.label}
-              </Link>
+              {item.disabled ? (
+                <>
+                  <span
+                    role="link"
+                    tabIndex={0}
+                    aria-disabled="true"
+                    aria-describedby={item.disabledReason ? reasonId : undefined}
+                    className={`${base} pt-2 bg-line text-ink-muted cursor-not-allowed`}
+                  >
+                    {item.label}
+                  </span>
+                  {item.disabledReason && (
+                    <span id={reasonId} className="sr-only">
+                      {item.disabledReason}
+                    </span>
+                  )}
+                </>
+              ) : (
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`${base} ${active ? "pt-4" : "pt-2 hover:pt-3"} ${tones[item.tone]}`}
+                >
+                  {item.label}
+                </Link>
+              )}
             </li>
           );
         })}

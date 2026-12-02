@@ -15,7 +15,7 @@ import * as BookmarksStories from './Bookmarks.stories';
 
 | параметр | значення | за замовчуванням |
 | --- | --- | --- |
-| `items` | список закладок: `label`, `href`, `tone`, обовʼязковий | немає |
+| `items` | список закладок: `label`, `href`, `tone`, обовʼязковий; у кожної можна задати `disabled` і `disabledReason` | немає |
 | `activeHref` | адреса активної закладки | немає активної |
 | `label` | підпис навігації для скрінрідера | `Sections` |
 
@@ -26,6 +26,7 @@ import * as BookmarksStories from './Bookmarks.stories';
 - **default.** About і Contact: фон `line`, текст `ink`. Проєкти: фон `project-flower`, `project-recipes`, `project-map`, текст `canvas`.
 - **hover.** Закладка трохи виступає вгору. Висота рядка закладок фіксована, тому те, що під ними (обкладинка), не зсувається. About і Contact ще й світлішають до `surface`.
 - **focus.** Видимий контур `accent` з відступом. Показується при навігації клавішею Tab.
+- **disabled.** Закладка з `disabled` стає `span` з `role="link"` і `aria-disabled`: фон `line`, текст `ink-muted`, нікуди не веде, лишається в порядку Tab. Пояснення (`disabledReason`) читає скрінрідер. У Storybook вимикається перемикачем `disabledHref`.
 - **активна.** Виступає вище за інші й має `aria-current="page"`, тому скрінрідер називає її поточною.
 
 ## Вузький екран

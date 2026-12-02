@@ -18,6 +18,8 @@ import * as SocialButtonStories from './SocialButton.stories';
 | `icon` | `mail`, `linkedin`, `behance` | немає, обовʼязковий |
 | `label` | опис для скрінрідера, обовʼязковий | немає |
 | `href` | куди веде кнопка, обовʼязковий | немає |
+| `disabled` | `true`, `false` | `false` |
+| `disabledReason` | пояснення, чому кнопка недоступна | немає |
 
 Решта атрибутів посилання (`target`, `rel`) передаються далі.
 
@@ -26,6 +28,7 @@ import * as SocialButtonStories from './SocialButton.stories';
 - **default.** Кругла, рамка й іконка `ink`, без заливки.
 - **hover.** Фон стає `surface`.
 - **focus.** Видимий контур `accent` з відступом. Показується при навігації клавішею Tab.
+- **disabled.** `aria-disabled` і `role="link"`, без переходу, в порядку Tab. Рамка `line`, іконка `ink-muted`. Пояснення читає скрінрідер через `aria-describedby`.
 
 ## Токени
 

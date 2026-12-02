@@ -17,6 +17,8 @@ import * as LanguageSwitchStories from './LanguageSwitch.stories';
 | --- | --- | --- |
 | `value` | `en`, `ua`, активна мова, обовʼязковий | немає |
 | `onChange` | функція, яку викликають з обраною мовою, обовʼязкова | немає |
+| `disabled` | `true`, `false` | `false` |
+| `disabledReason` | пояснення, чому перемикач недоступний | немає |
 
 ## Стани
 
@@ -24,6 +26,7 @@ import * as LanguageSwitchStories from './LanguageSwitch.stories';
 - **неактивна мова.** Текст `ink-muted`.
 - **hover.** Неактивна мова стає `ink`.
 - **focus.** Видимий контур `accent` з відступом. Показується при навігації клавішею Tab.
+- **disabled.** Кнопки мають `aria-disabled`, лишаються в порядку Tab і мову не змінюють. Обидві мови `ink-muted`, курсор «заборонено». Пояснення читає скрінрідер через `aria-describedby` групи.
 
 Кожна мова є кнопкою з `aria-pressed` і назвою для скрінрідера, що починається з видимого тексту («ENG, English», «UA, Українська»). Група має підпис `Language`.
 

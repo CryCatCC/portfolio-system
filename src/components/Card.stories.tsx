@@ -11,6 +11,8 @@ const meta = {
     label: { control: "text" },
     href: { control: "text" },
     coverAlt: { control: "text" },
+    disabled: { control: "boolean" },
+    disabledReason: { control: "text" },
     cover: { control: false },
   },
   args: {
@@ -20,6 +22,8 @@ const meta = {
     href: "#",
     cover: placeholderCover,
     coverAlt: "",
+    disabled: false,
+    disabledReason: "Кейс скоро зʼявиться.",
   },
   // Ширина картки в сітці; без контейнера картка тягнеться на весь екран.
   decorators: [

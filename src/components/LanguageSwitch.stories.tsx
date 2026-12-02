@@ -8,10 +8,14 @@ const meta = {
   argTypes: {
     value: { control: "select", options: ["en", "ua"] },
     onChange: { control: false },
+    disabled: { control: "boolean" },
+    disabledReason: { control: "text" },
   },
   args: {
     value: "en",
     onChange: () => {},
+    disabled: false,
+    disabledReason: "Переклад зʼявиться пізніше.",
   },
   // Стан тримає історія: клік по мові справді перемикає активну.
   render: function Render(args) {

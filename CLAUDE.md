@@ -61,7 +61,7 @@
 - `LanguageSwitch`: `value` en/ua, `onChange`. Переклад тексту сторінка ще не робить.
 - `Bookmarks`: `items` (`label`, `href`, `tone` line/flower/recipes/map), `activeHref`. Висота рядка фіксована, на вузькому екрані прокручується.
 
-Усі мають видимий фокус (контур `accent`). Панель Accessibility у Storybook: 0 порушень.
+Усі мають видимий фокус (`focus-visible`, контур `accent`) і стан disabled через `aria-disabled` з `disabledReason` (у `Field` через `disabled`). Панель Accessibility у Storybook: 0 порушень на момент перевірки.
 
 ## Правила
 

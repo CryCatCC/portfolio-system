@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import { useId } from "react";
 
 export type CardProps = {
   /** Назва роботи. */
@@ -14,8 +15,15 @@ export type CardProps = {
   cover?: StaticImageData;
   /** Опис обкладинки для скрінрідера. Порожній, якщо картинка суто декоративна. */
   coverAlt?: string;
+  /** Вимикає картку через `aria-disabled`: вона лишається в порядку Tab, але нікуди не веде. */
+  disabled?: boolean;
+  /** Пояснення, чому картка недоступна, наприклад «Кейс скоро зʼявиться». Читається скрінрідером через `aria-describedby`. */
+  disabledReason?: string;
   className?: string;
 };
+
+const base =
+  "flex flex-col gap-4 border bg-surface p-4 rounded-card transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /** Картка роботи: обкладинка, назва, одне речення і перехід у кейс. */
 export function Card({
@@ -25,13 +33,16 @@ export function Card({
   href,
   cover,
   coverAlt = "",
+  disabled = false,
+  disabledReason,
   className = "",
 }: CardProps) {
-  return (
-    <Link
-      href={href}
-      className={`flex flex-col gap-4 border border-line bg-surface p-4 rounded-card transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`.trim()}
-    >
+  const reasonId = useId();
+  const hasReason = disabled && Boolean(disabledReason);
+  const strong = disabled ? "text-ink-muted" : "text-ink";
+
+  const content = (
+    <>
       <div className="relative aspect-cover overflow-hidden bg-line">
         {cover && (
           <Image
@@ -45,10 +56,10 @@ export function Card({
       </div>
       <div className="flex flex-col gap-2">
         {label && <p className="text-caption uppercase text-ink-muted">{label}</p>}
-        <h3 className="text-lead text-ink">{title}</h3>
+        <h3 className={`text-lead ${strong}`}>{title}</h3>
         <p className="text-body text-ink-muted">{description}</p>
       </div>
-      <span className="flex items-center justify-between text-button uppercase text-ink">
+      <span className={`flex items-center justify-between text-button uppercase ${strong}`}>
         Відкрити кейс
         <svg
           aria-hidden="true"
@@ -61,6 +72,33 @@ export function Card({
           <path d="M4 12 12 4M5.5 4H12v6.5" />
         </svg>
       </span>
+    </>
+  );
+
+  if (disabled) {
+    return (
+      <>
+        <span
+          role="link"
+          tabIndex={0}
+          aria-disabled="true"
+          aria-describedby={hasReason ? reasonId : undefined}
+          className={`${base} border-line cursor-not-allowed ${className}`.trim()}
+        >
+          {content}
+        </span>
+        {hasReason && (
+          <span id={reasonId} className="sr-only">
+            {disabledReason}
+          </span>
+        )}
+      </>
+    );
+  }
+
+  return (
+    <Link href={href} className={`${base} border-line hover:border-ink ${className}`.trim()}>
+      {content}
     </Link>
   );
 }

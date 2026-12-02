@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from "react";
+import { useId, type ComponentPropsWithoutRef } from "react";
 
 export type SocialButtonProps = Omit<ComponentPropsWithoutRef<"a">, "children" | "aria-label"> & {
   /** Яка іконка: пошта, LinkedIn або Behance. */
@@ -7,6 +7,10 @@ export type SocialButtonProps = Omit<ComponentPropsWithoutRef<"a">, "children" |
   label: string;
   /** Куди веде кнопка: `mailto:`, адреса профілю або якір на секцію. */
   href: string;
+  /** Вимикає кнопку через `aria-disabled`: вона лишається в порядку Tab, але нікуди не веде. */
+  disabled?: boolean;
+  /** Пояснення, чому кнопка недоступна. Читається скрінрідером через `aria-describedby`. */
+  disabledReason?: string;
 };
 
 const icons = {
@@ -31,14 +35,50 @@ const icons = {
   ),
 } as const;
 
+const base =
+  "inline-flex size-10 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
 /** Кругла кнопка-посилання із соцмережею або поштою. Використовуй для контактів збоку чи в підвалі. */
-export function SocialButton({ icon, label, href, className = "", ...rest }: SocialButtonProps) {
+export function SocialButton({
+  icon,
+  label,
+  href,
+  disabled = false,
+  disabledReason,
+  className = "",
+  ...rest
+}: SocialButtonProps) {
+  const reasonId = useId();
+  const hasReason = disabled && Boolean(disabledReason);
+
+  if (disabled) {
+    return (
+      <>
+        <span
+          role="link"
+          tabIndex={0}
+          aria-label={label}
+          aria-disabled="true"
+          aria-describedby={hasReason ? reasonId : undefined}
+          className={`${base} border-line text-ink-muted cursor-not-allowed ${className}`.trim()}
+        >
+          {icons[icon]}
+        </span>
+        {hasReason && (
+          <span id={reasonId} className="sr-only">
+            {disabledReason}
+          </span>
+        )}
+      </>
+    );
+  }
+
   return (
     <a
       {...rest}
       href={href}
       aria-label={label}
-      className={`inline-flex size-10 items-center justify-center rounded-full border border-ink text-ink transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`.trim()}
+      className={`${base} border-ink text-ink hover:bg-surface ${className}`.trim()}
     >
       {icons[icon]}
     </a>
