@@ -1,0 +1,147 @@
+import { Meta, ColorPalette, ColorItem, Unstyled } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Tokens" />
+
+# Токени
+
+Єдине джерело значень: блок `@theme` у `src/app/globals.css`. Тут показано токени за іменами, значення беруться з нього. Опис і причини вибору: `docs/tokens.md`.
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem
+    title="canvas"
+    subtitle="Фон сторінки"
+    colors={{ canvas: 'var(--color-canvas)' }}
+  />
+  <ColorItem
+    title="surface"
+    subtitle="Картки й поля"
+    colors={{ surface: 'var(--color-surface)' }}
+  />
+  <ColorItem
+    title="line"
+    subtitle="Декоративні лінії й рамки карток (не межа поля форми)"
+    colors={{ line: 'var(--color-line)' }}
+  />
+  <ColorItem
+    title="accent"
+    subtitle="Акцент; текст на ньому — canvas"
+    colors={{ accent: 'var(--color-accent)' }}
+  />
+  <ColorItem
+    title="ink"
+    subtitle="Основний текст"
+    colors={{ ink: 'var(--color-ink)' }}
+  />
+  <ColorItem
+    title="ink-muted"
+    subtitle="Приглушений текст; межа поля форми й кнопки без заливки"
+    colors={{ 'ink-muted': 'var(--color-ink-muted)' }}
+  />
+  <ColorItem
+    title="danger"
+    subtitle="Текст помилки й межа поля в стані помилки"
+    colors={{ danger: 'var(--color-danger)' }}
+  />
+</ColorPalette>
+
+## Текст
+
+Шрифт Inter (латиниця і кирилиця). Розмір, висота рядка, трекінг і жирність задані парами в `@theme`.
+
+<Unstyled>
+<div className="flex flex-col gap-6 text-ink font-sans">
+  <div>
+    <div className="text-caption text-ink-muted">text-display</div>
+    <div className="text-display">Привіт, я Таня :) Hi, I'm Tania</div>
+  </div>
+  <div>
+    <div className="text-caption text-ink-muted">text-heading</div>
+    <div className="text-heading">Я проєктую цифрові інтерфейси</div>
+  </div>
+  <div>
+    <div className="text-caption text-ink-muted">text-lead</div>
+    <div className="text-lead">Продумана композиція людських потреб і чітких взаємодій.</div>
+  </div>
+  <div>
+    <div className="text-caption text-ink-muted">text-body</div>
+    <div className="text-body">Продумана композиція людських потреб, чітких взаємодій і точного візуального погляду.</div>
+  </div>
+  <div>
+    <div className="text-caption text-ink-muted">text-label</div>
+    <div className="text-label">ENG/UA · Tetiana CH</div>
+  </div>
+  <div>
+    <div className="text-caption text-ink-muted">text-button</div>
+    <div className="text-button uppercase">Open portfolio · Let's talk</div>
+  </div>
+  <div>
+    <div className="text-caption text-ink-muted">text-caption</div>
+    <div className="text-caption uppercase">Digital design / selected work</div>
+  </div>
+</div>
+</Unstyled>
+
+## Радіуси
+
+<Unstyled>
+<div className="flex gap-6 text-ink font-sans">
+  <div>
+    <div className="size-8 border border-ink-muted bg-surface rounded-control" />
+    <div className="mt-2 text-caption">rounded-control</div>
+  </div>
+  <div>
+    <div className="size-8 border border-ink-muted bg-surface rounded-card" />
+    <div className="mt-2 text-caption">rounded-card</div>
+  </div>
+</div>
+</Unstyled>
+
+## Пропорції картинок
+
+<Unstyled>
+<div className="flex items-end gap-6 text-ink font-sans">
+  <div className="w-32">
+    <div className="aspect-cover border border-ink-muted bg-surface" />
+    <div className="mt-2 text-caption">aspect-cover</div>
+  </div>
+  <div className="w-24">
+    <div className="aspect-magazine border border-ink-muted bg-surface" />
+    <div className="mt-2 text-caption">aspect-magazine</div>
+  </div>
+</div>
+</Unstyled>
+
+## Відступи
+
+Кроки 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).
+
+<Unstyled>
+<div className="flex items-end gap-6 text-ink font-sans">
+  <div>
+    <div className="size-2 bg-accent" />
+    <div className="mt-2 text-caption">2</div>
+  </div>
+  <div>
+    <div className="size-3 bg-accent" />
+    <div className="mt-2 text-caption">3</div>
+  </div>
+  <div>
+    <div className="size-4 bg-accent" />
+    <div className="mt-2 text-caption">4</div>
+  </div>
+  <div>
+    <div className="size-6 bg-accent" />
+    <div className="mt-2 text-caption">6</div>
+  </div>
+  <div>
+    <div className="size-8 bg-accent" />
+    <div className="mt-2 text-caption">8</div>
+  </div>
+</div>
+</Unstyled>
+
+## Розміри макета
+
+Не кроки відступів: `section` (відстань між великими секціями, `py-section`) і `content` (ширина контенту, `max-w-content`).

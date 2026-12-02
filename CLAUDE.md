@@ -16,7 +16,7 @@
 
 ## Токени
 
-Заповнимо далі.
+Єдине джерело значень: блок `@theme` у `src/app/globals.css`. Опис і причини: `docs/tokens.md`. Показ: Storybook, сторінка Foundations/Tokens (`npm run storybook`).
 
 ## Компоненти
 
