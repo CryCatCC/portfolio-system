@@ -1,0 +1,58 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ButtonStories from './Button.stories';
+
+<Meta of={ButtonStories} />
+
+# Button
+
+Кнопка дії: «Open portfolio», «Let's talk». Показує одну дію, яку користувач може виконати на екрані.
+
+<Canvas of={ButtonStories.Playground} />
+
+<Controls of={ButtonStories.Playground} />
+
+## Параметри
+
+| параметр | значення | за замовчуванням |
+| --- | --- | --- |
+| `variant` | `primary`, `secondary` | `primary` |
+| `size` | `md`, `lg` | `md` |
+| `disabled` | `true`, `false` | `false` |
+| `disabledReason` | текст пояснення | немає |
+| `arrow` | `true`, `false` | `false` |
+| `children` | текст кнопки | немає |
+
+Решта атрибутів звичайної кнопки (`onClick`, `type`, `aria-*`) передаються далі.
+
+## Варіанти й стани
+
+- **primary.** Фон `ink`, текст `canvas`. Наведення: фон і межа стають `accent`.
+- **secondary.** Без заливки, межа `ink-muted`, текст `ink`. Наведення: фон `surface`, межа `ink`.
+- **focus.** Видимий контур `accent` з відступом. Показується при навігації клавішею Tab.
+- **disabled.** Кнопка має `aria-disabled`, лишається в порядку Tab і не спрацьовує на клік. Фон `line`, текст `ink-muted`. Пояснення (`disabledReason`) прикріплене через `aria-describedby`, його читає скрінрідер.
+
+## Токени
+
+Кольори: `ink`, `canvas`, `accent`, `surface`, `ink-muted`, `line`. Текст: `text-button` (великі літери). Радіус: `rounded-control`. Відступи: кроки 3 і 6 для `md`, 4 і 8 для `lg`.
+
+## Коли використовувати
+
+- `primary` для головної дії екрана, одна на екран.
+- `secondary` для другорядної дії поруч із головною.
+- Вимкнену кнопку завжди супроводжуй `disabledReason`: користувач має зрозуміти, чому дія недоступна.
+
+Не використовуй кнопку для переходу на іншу сторінку: для цього потрібне посилання.
+
+## Як взяти в код
+
+```tsx
+import { Button } from "@/components/Button";
+
+<Button variant="primary" arrow onClick={openPortfolio}>
+  Open portfolio
+</Button>
+
+<Button variant="secondary" disabled disabledReason="Спершу заповніть форму.">
+  Надіслати
+</Button>
+```
