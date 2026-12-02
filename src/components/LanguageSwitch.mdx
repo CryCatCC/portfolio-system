@@ -1,0 +1,47 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as LanguageSwitchStories from './LanguageSwitch.stories';
+
+<Meta of={LanguageSwitchStories} />
+
+# LanguageSwitch
+
+Перемикач мови сайту: ENG / UA. Показує, яка мова активна, і дає обрати іншу.
+
+<Canvas of={LanguageSwitchStories.Playground} />
+
+<Controls of={LanguageSwitchStories.Playground} />
+
+## Параметри
+
+| параметр | значення | за замовчуванням |
+| --- | --- | --- |
+| `value` | `en`, `ua`, активна мова, обовʼязковий | немає |
+| `onChange` | функція, яку викликають з обраною мовою, обовʼязкова | немає |
+
+## Стани
+
+- **активна мова.** Текст `ink`.
+- **неактивна мова.** Текст `ink-muted`.
+- **hover.** Неактивна мова стає `ink`.
+- **focus.** Видимий контур `accent` з відступом. Показується при навігації клавішею Tab.
+
+Кожна мова є кнопкою з `aria-pressed` і повною назвою для скрінрідера («English», «Українська»). Група має підпис `Language`.
+
+## Токени
+
+Кольори: `ink`, `ink-muted`, `accent`. Текст: `text-label`. Відступи: крок 1 між мовою й роздільником.
+
+## Коли використовувати
+
+- Один раз на сторінці, у шапці поруч з головною кнопкою.
+- Перемикач лише повідомляє про вибір через `onChange`: саму зміну мови (переклад текстів) має робити сторінка.
+
+## Як взяти в код
+
+```tsx
+import { LanguageSwitch, type Language } from "@/components/LanguageSwitch";
+
+const [language, setLanguage] = useState<Language>("en");
+
+<LanguageSwitch value={language} onChange={setLanguage} />
+```
