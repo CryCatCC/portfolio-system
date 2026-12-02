@@ -60,6 +60,7 @@
   /* Spacing steps 8, 12, 16, 24, 32 px are classes 2, 3, 4, 6, 8
      (Tailwind base step is 4 px). Layout values are named separately. */
   --spacing-section: 6rem;
+  --spacing-gutter: 4.8rem;
   --container-content: 65.625rem;
 }
 
@@ -67,10 +68,13 @@
   --font-sans: var(--font-inter), sans-serif;
 }
 
-/* Width of the magazine cover: 420 px from the layout, shrinks on short screens
-   so the whole first screen stays visible without scrolling. */
-@utility w-cover {
-  width: min(26.25rem, calc((100dvh - 12.5rem) * 7 / 10));
+/* The first screen is designed for 1440 x 900 and scales as a whole: every size
+   is in rem, so the root font size follows the window (never above 16 px).
+   Only the page with .fit-screen is scaled, Storybook keeps normal sizes. */
+@media (min-width: 64rem) {
+  html:has(.fit-screen) {
+    font-size: clamp(11px, min(calc(100vw / 90), calc(100dvh / 56.25)), 16px);
+  }
 }
 
 body {

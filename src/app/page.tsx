@@ -15,13 +15,13 @@ const bookmarks = [
 
 export default function Home() {
   return (
-    <div className="relative flex min-h-screen flex-col px-8 lg:h-dvh lg:min-h-0 lg:overflow-hidden">
-      <header className="flex w-full flex-wrap items-center justify-between gap-4 py-4">
+    <div className="fit-screen relative flex min-h-screen flex-col px-8 lg:h-dvh lg:min-h-0 lg:overflow-hidden lg:px-gutter">
+      <header className="flex w-full flex-wrap items-center justify-between gap-4 py-4 lg:py-8">
         <span className="text-label text-ink">TETIANA CH</span>
         <HeaderControls />
       </header>
 
-      <main className="mx-auto flex min-h-0 w-full max-w-content flex-1 flex-col items-center gap-8 py-4 lg:flex-row lg:justify-between">
+      <main className="mx-auto flex min-h-0 w-full max-w-content flex-1 flex-col items-center gap-8 py-4 lg:relative lg:left-3 lg:flex-row lg:justify-between lg:pb-16">
         <div className="flex flex-col gap-6 lg:w-120">
           <p className="flex items-center gap-3 text-button uppercase text-ink-muted">
             <span aria-hidden="true" className="h-px w-6 bg-ink-muted" />
@@ -40,14 +40,14 @@ export default function Home() {
               Open portfolio
             </Button>
           </div>
-          <div className="flex gap-4 lg:absolute lg:top-1/2 lg:left-8 lg:-translate-y-1/2 lg:flex-col">
+          <div className="flex gap-4 lg:fixed lg:top-1/2 lg:left-5 lg:-translate-y-1/2 lg:flex-col">
             <SocialButton icon="mail" label="Email" href="#contact" />
             <SocialButton icon="linkedin" label="LinkedIn" href="#contact" />
             <SocialButton icon="behance" label="Behance" href="#contact" />
           </div>
         </div>
 
-        <div className="flex w-full max-w-105 flex-col lg:w-cover lg:max-w-none">
+        <div className="flex w-full max-w-105 flex-col">
           <Bookmarks items={[...bookmarks]} label="Portfolio sections" className="lg:overflow-visible" />
           <div className="relative aspect-magazine">
             <Image
@@ -60,7 +60,7 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className="flex w-full items-center justify-between gap-4 py-4 text-caption uppercase text-ink-muted">
+      <footer className="flex w-full items-center justify-between gap-4 py-4 text-caption lg:py-8 uppercase text-ink-muted">
         <span>© 2026 Tetiana CH</span>
         <span className="hidden sm:inline">Digital design / Selected work</span>
         <span>01 — Home</span>
