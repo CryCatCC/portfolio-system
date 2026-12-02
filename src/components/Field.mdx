@@ -1,0 +1,62 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as FieldStories from './Field.stories';
+
+<Meta of={FieldStories} />
+
+# Field
+
+Однорядкове текстове поле з підписом над ним: імʼя, пошта, тема повідомлення.
+
+<Canvas of={FieldStories.Playground} />
+
+<Controls of={FieldStories.Playground} />
+
+## Параметри
+
+| параметр | значення | за замовчуванням |
+| --- | --- | --- |
+| `label` | підпис над полем, обовʼязковий | немає |
+| `placeholder` | підказка в порожньому полі | немає |
+| `defaultValue` | початкове значення (стан «заповнене») | порожньо |
+| `error` | `true`, `false` | `false` |
+| `errorMessage` | текст помилки під полем | немає |
+| `disabled` | `true`, `false` | `false` |
+
+Решта атрибутів звичайного `input` (`type`, `name`, `required`, `onChange`) передаються далі.
+
+## Стани
+
+- **default.** Фон `surface`, межа `ink-muted`, текст `ink`, підказка `ink-muted`.
+- **hover.** Межа стає `ink`.
+- **focus.** Видимий контур `accent` з відступом.
+- **заповнене.** Текст `ink`. Показується, коли задано `defaultValue` або користувач ввів текст.
+- **error.** Межа `danger`, під полем текст помилки кольору `danger`. Поле має `aria-invalid`, а текст помилки звʼязаний з ним через `aria-describedby`, тому його читає скрінрідер.
+- **disabled.** Фон `canvas`, межа `line`, текст `ink-muted`, поле недоступне для введення й для Tab.
+
+## Токени
+
+Кольори: `surface`, `canvas`, `ink`, `ink-muted`, `line`, `accent`, `danger`. Текст: `text-body` (поле), `text-label` (підпис і помилка). Радіус: `rounded-control`. Відступи: кроки 4 і 3 всередині поля, 2 між підписом, полем і помилкою.
+
+## Коли використовувати
+
+- Для введення короткого тексту у формі.
+- Підпис пиши завжди: підказка (`placeholder`) його не замінює.
+- Текст помилки має пояснювати, що виправити, а не лише що не так.
+
+Не використовуй для довгого тексту: для цього потрібне багаторядкове поле.
+
+## Як взяти в код
+
+```tsx
+import { Field } from "@/components/Field";
+
+<Field label="Email" type="email" name="email" placeholder="name@example.com" />
+
+<Field
+  label="Email"
+  type="email"
+  defaultValue="tania"
+  error
+  errorMessage="Введіть пошту у форматі name@example.com."
+/>
+```
