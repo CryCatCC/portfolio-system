@@ -30,7 +30,7 @@ export function LanguageSwitch({ value, onChange, className = "" }: LanguageSwit
           <button
             type="button"
             lang={option.value === "ua" ? "uk" : "en"}
-            aria-label={option.name}
+            aria-label={`${option.label}, ${option.name}`}
             aria-pressed={value === option.value}
             onClick={() => onChange(option.value)}
             className={`${item} cursor-pointer ${value === option.value ? "text-ink" : "text-ink-muted hover:text-ink"}`}

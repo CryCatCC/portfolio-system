@@ -24,9 +24,10 @@ const icons = {
     </svg>
   ),
   behance: (
-    <span aria-hidden="true" className="text-label font-semibold">
-      Bē
-    </span>
+    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <path d="M2 5h4.5a2.2 2.2 0 0 1 0 4.4H2zM2 9.4h5a2.3 2.3 0 0 1 0 4.6H2z" />
+      <path d="M11.5 6h5M11.5 11.2h5a2.4 2.4 0 1 0-.6 2.3" />
+    </svg>
   ),
 } as const;
 
