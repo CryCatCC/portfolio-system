@@ -2,11 +2,14 @@
 
 # Портфоліо: дизайн-система і сайт
 
-## Стек
+## Проєкт і стек
 
-- Next.js (App Router)
-- TypeScript
-- Tailwind CSS
+Сайт-портфоліо junior UI/UX-дизайнерки. Зараз готовий перший екран (`src/app/page.tsx`).
+
+- Next.js (App Router), TypeScript, Tailwind CSS v4 (токени в `@theme`).
+- Шрифт Inter (latin + cyrillic), підключений у `src/app/fonts.ts`.
+- Storybook 11 (`@storybook/nextjs-vite`, аддони docs і a11y): `npm run storybook`, порт 6006.
+- Перевірки: `npx tsc --noEmit`, `npm run lint`, `npm run build`.
 
 ## Робота з Git
 
@@ -14,18 +17,69 @@
 - Нових гілок не створюй, поки я прямо не попрошу.
 - Пуш у `main` публікує сайт, тому перед пушем питай мене.
 
-## Токени
+## Кольори
 
-Єдине джерело значень: блок `@theme` у `src/app/globals.css`. Опис і причини: `docs/tokens.md`. Показ: Storybook, сторінка Foundations/Tokens (`npm run storybook`).
+Єдине джерело: `@theme` у `src/app/globals.css`. Стандартна палітра Tailwind скинута.
+
+- `canvas` `#F3F3F3`: фон сторінки (`bg-canvas`); текст на `accent` і проєктних кольорах (`text-canvas`).
+- `surface` `#FFFFFF`: картки й поля (`bg-surface`).
+- `line` `#D8D4CE`: декоративні лінії, рамки карток, закладки About/Contact (`border-line`, `bg-line`). Не для межі поля.
+- `accent` `#0F3659`: акцент, контур фокуса (`outline-accent`, `bg-accent`).
+- `ink` `#101010`: основний текст, головна кнопка, межа другорядної кнопки (`text-ink`, `bg-ink`).
+- `ink-muted` `#666666`: приглушений текст і межа поля форми, не менше 3:1 (`text-ink-muted`, `border-ink-muted`).
+- `danger` `#B42318`: помилка, текст і межа поля (`text-danger`, `border-danger`).
+- `project-flower` `#B0264D`, `project-recipes` `#0F3659`, `project-map` `#383838`: кольори закладок проєктів (`bg-project-flower`), текст на них `text-canvas`.
+
+## Типографіка
+
+Розмір, висота рядка, трекінг і жирність задані парами в `@theme`. Клас лише один: `text-<назва>`.
+
+- `text-caption` 11/16, трекінг 0,09em: футер, мітки (додавай `uppercase`).
+- `text-label` 13/20, вага 500: логотип, мова, підписи полів, текст помилки.
+- `text-tab` 11/16, вага 500: мітки закладок.
+- `text-button` 11/16, 0,12em, вага 500: текст кнопок (додавай `uppercase`).
+- `text-body` 15/24: основний текст і поля.
+- `text-lead` 18/28, `text-heading` 28/36: запропоновані, на макеті їх немає.
+- `text-display` 38/45, −0,05em: заголовок героя.
+
+## Відступи, радіуси й пропорції
+
+- Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 (`p-4`, `gap-2`).
+- Токени розкладки, лише на сторінках (`src/app`): `py-section` 96 px, `px-gutter` ≈77 px, `max-w-content` 1050 px.
+- Радіуси: `rounded-control` (кнопки, поля) і `rounded-card` (картки), обидва 0 px. Кругле: `rounded-full`.
+- Пропорції: `aspect-cover` 3/2 (обкладинка проєкту), `aspect-magazine` 7/10 (обкладинка журналу).
+- Перший екран (`.fit-screen`) масштабується разом з вікном: розміри в `rem`, корінь змінюється в `globals.css`.
 
 ## Компоненти
 
-Заповнимо далі.
+Лежать у `src/components/`, поруч `.stories.tsx` (один `Playground` з Controls) і `.mdx` (Docs). Імпорт: `@/components/Button`.
+
+- `Button`: `variant` primary/secondary, `size` md/lg, `arrow`, `fullWidth`, `href` (стає посиланням), `disabled` + `disabledReason`. Hover: primary стає прозорою з межею `ink`, secondary чорною з текстом `canvas`.
+- `Field`: підпис над полем, `error` + `errorMessage`, `disabled`. Hover: межа `ink`; помилка: `danger`.
+- `Card`: посилання з обкладинкою (`aspect-cover`), `label`, `title`, `description`, `cover`. Hover: рамка `ink`.
+- `SocialButton`: кругла 40 px, `icon` mail/linkedin/behance, `label` обовʼязковий.
+- `LanguageSwitch`: `value` en/ua, `onChange`. Переклад тексту сторінка ще не робить.
+- `Bookmarks`: `items` (`label`, `href`, `tone` line/flower/recipes/map), `activeHref`. Висота рядка фіксована, на вузькому екрані прокручується.
+
+Усі мають видимий фокус (контур `accent`). Панель Accessibility у Storybook: 0 порушень.
 
 ## Правила
 
-Заповнимо далі.
+- Кольори, розміри тексту, радіуси й пропорції тільки з токенів. Нові кольори не додавай.
+- Класи, яких немає в `@theme` (`text-white`, `bg-black`, `text-sm`, `bg-blue-600`), не використовуй: Tailwind мовчки їх ігнорує.
+- Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#fff]`) заборонені.
+- Відступи в компонентах тільки з кроків 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8).
+- Використовуй готові компоненти замість нових. Бракує елемента: перелічи, чого бракує, і спитай.
+- Кожен інтерактивний елемент має стани default, hover, focus, disabled; поле форми ще й помилку.
+- Вимкнена кнопка: `aria-disabled` з поясненням через `aria-describedby`.
+- Картини лежать у `src/assets` і імпортуються (`import cover from "@/assets/..."`), не з `public`.
+- Після змін у компонентах онови його історію й Docs у Storybook.
+- Новий файл компонента: перезапусти `npm run dev` і `npm run storybook`, інакше нові класи не зʼявляться.
+- Посилання на ще не створені сторінки роби якорями (`#contact`), не лінками на 404.
 
 ## Посилання
 
-- План сайту: `docs/myplan.md`
+- План сайту: `docs/myplan.md`.
+- Токени з причинами: `docs/tokens.md`; сира чернетка з Figma: `docs/tokens-draft.md`.
+- Storybook: `npm run storybook` (http://localhost:6006), токени в Foundations/Tokens.
+- Макет першого екрана: Figma, файл `fmer13yGrV9dmyAUCJa0Ne`, фрейм `84-200`.
