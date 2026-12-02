@@ -1,0 +1,48 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SocialButtonStories from './SocialButton.stories';
+
+<Meta of={SocialButtonStories} />
+
+# SocialButton
+
+Кругла кнопка-посилання з іконкою: пошта, LinkedIn, Behance. Показує канал звʼязку без тексту.
+
+<Canvas of={SocialButtonStories.Playground} />
+
+<Controls of={SocialButtonStories.Playground} />
+
+## Параметри
+
+| параметр | значення | за замовчуванням |
+| --- | --- | --- |
+| `icon` | `mail`, `linkedin`, `behance` | немає, обовʼязковий |
+| `label` | опис для скрінрідера, обовʼязковий | немає |
+| `href` | куди веде кнопка, обовʼязковий | немає |
+
+Решта атрибутів посилання (`target`, `rel`) передаються далі.
+
+## Стани
+
+- **default.** Кругла, рамка й іконка `ink`, без заливки.
+- **hover.** Фон стає `surface`.
+- **focus.** Видимий контур `accent` з відступом. Показується при навігації клавішею Tab.
+
+## Токени
+
+Кольори: `ink`, `surface`, `accent`. Текст іконки Behance: `text-label`. Круглу форму дає `rounded-full`, окремого токена радіуса немає.
+
+## Коли використовувати
+
+- Для переходу на пошту чи профіль у соцмережі.
+- `label` пиши завжди: без видимого тексту це єдине, що почує скрінрідер.
+
+Не використовуй для дій на сторінці (відправити, закрити): для цього є кнопка `Button`.
+
+## Як взяти в код
+
+```tsx
+import { SocialButton } from "@/components/SocialButton";
+
+<SocialButton icon="mail" label="Написати на пошту" href="mailto:name@example.com" />
+<SocialButton icon="linkedin" label="Профіль у LinkedIn" href="https://www.linkedin.com/in/..." target="_blank" rel="noopener noreferrer" />
+```
