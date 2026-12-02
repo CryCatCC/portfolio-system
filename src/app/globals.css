@@ -11,6 +11,10 @@
   --color-ink: #101010;
   --color-ink-muted: #666666;
   --color-danger: #b42318;
+  /* Project colors: journal bookmarks. Text on them is canvas. */
+  --color-project-flower: #b0264d;
+  --color-project-recipes: #0f3659;
+  --color-project-map: #383838;
 
   --text-*: initial;
   --text-caption: 0.6875rem;
