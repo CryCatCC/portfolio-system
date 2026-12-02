@@ -22,8 +22,8 @@ const base =
   "inline-flex items-center gap-2 border rounded-control text-button uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const variants = {
-  primary: "bg-ink text-canvas border-ink hover:bg-accent hover:border-accent cursor-pointer",
-  secondary: "bg-transparent text-ink border-ink hover:bg-surface cursor-pointer",
+  primary: "bg-ink text-canvas border-ink hover:bg-transparent hover:text-ink cursor-pointer",
+  secondary: "bg-transparent text-ink border-ink hover:bg-ink hover:text-canvas cursor-pointer",
 } as const;
 
 const disabledStyle = "bg-line text-ink-muted border-line cursor-not-allowed";

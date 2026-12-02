@@ -29,17 +29,17 @@ const tones: Record<BookmarkTone, string> = {
 };
 
 const base =
-  "block whitespace-nowrap px-4 pb-2 text-label transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "block whitespace-nowrap px-2 pb-2 text-tab transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-/** Закладки журналу: навігація між сторінками-розділами. На вузькому екрані прокручуються вбік. */
+/** Закладки журналу: навігація між сторінками-розділами. Висота рядка фіксована, тому активна чи наведена закладка не зсуває те, що під нею. На вузькому екрані прокручуються вбік. */
 export function Bookmarks({ items, activeHref, label = "Sections", className = "" }: BookmarksProps) {
   return (
     <nav aria-label={label} className={`overflow-x-auto ${className}`.trim()}>
-      <ul className="flex items-end gap-2">
+      <ul className="flex h-11 items-end gap-2">
         {items.map((item) => {
           const active = item.href === activeHref;
           return (
-            <li key={item.href} className="shrink-0">
+            <li key={item.href} className="shrink-0 grow">
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}

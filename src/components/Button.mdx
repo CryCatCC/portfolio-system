@@ -28,14 +28,14 @@ import * as ButtonStories from './Button.stories';
 
 ## Варіанти й стани
 
-- **primary.** Фон `ink`, текст `canvas`. Наведення: фон і межа стають `accent`.
-- **secondary.** Без заливки, межа й текст `ink` (як на макеті). Наведення: фон `surface`.
+- **primary.** Фон `ink`, текст `canvas`. Наведення: фон стає прозорим, лишається чорна межа `ink`, текст `ink`.
+- **secondary.** Без заливки, межа й текст `ink` (як на макеті). Наведення: фон стає `ink`, текст `canvas`.
 - **focus.** Видимий контур `accent` з відступом. Показується при навігації клавішею Tab.
 - **disabled.** Кнопка має `aria-disabled`, лишається в порядку Tab і не спрацьовує на клік. Фон `line`, текст `ink-muted`. Пояснення (`disabledReason`) прикріплене через `aria-describedby`, його читає скрінрідер.
 
 ## Токени
 
-Кольори: `ink`, `canvas`, `accent`, `surface`, `ink-muted`, `line`. Текст: `text-button` (великі літери). Радіус: `rounded-control`. Відступи: кроки 3 і 6 для `md`, 4 і 8 для `lg`.
+Кольори: `ink`, `canvas`, `accent` (контур фокуса), `ink-muted`, `line`. Текст: `text-button` (великі літери). Радіус: `rounded-control`. Відступи: кроки 3 і 6 для `md`, 4 і 8 для `lg`.
 
 ## Коли використовувати
 

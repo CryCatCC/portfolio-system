@@ -41,6 +41,10 @@
   --text-heading--line-height: 2.25rem;
   --text-heading--letter-spacing: -0.02em;
   --text-heading--font-weight: 500;
+  --text-tab: 0.6875rem;
+  --text-tab--line-height: 1rem;
+  --text-tab--letter-spacing: 0;
+  --text-tab--font-weight: 500;
   --text-display: 2.375rem;
   --text-display--line-height: 2.8125rem;
   --text-display--letter-spacing: -0.05em;
@@ -61,6 +65,12 @@
 
 @theme inline {
   --font-sans: var(--font-inter), sans-serif;
+}
+
+/* Width of the magazine cover: 420 px from the layout, shrinks on short screens
+   so the whole first screen stays visible without scrolling. */
+@utility w-cover {
+  width: min(26.25rem, calc((100dvh - 12.5rem) * 7 / 10));
 }
 
 body {
