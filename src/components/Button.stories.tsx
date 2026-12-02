@@ -10,16 +10,26 @@ const meta = {
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
     arrow: { control: "boolean" },
+    fullWidth: { control: "boolean" },
     children: { control: "text" },
   },
   args: {
     children: "Open portfolio",
-    variant: "primary",
-    size: "md",
+    variant: "secondary",
+    size: "lg",
     disabled: false,
     disabledReason: "Кнопка недоступна, поки не заповнені обов'язкові поля.",
-    arrow: false,
+    arrow: true,
+    fullWidth: true,
   },
+  // Ширина кнопки на макеті першого екрана ≈ 280 px; без контейнера fullWidth тягнеться на весь екран.
+  decorators: [
+    (Story) => (
+      <div className="w-70">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Button>;
 
 export default meta;

@@ -20,6 +20,7 @@ import * as ButtonStories from './Button.stories';
 | `disabled` | `true`, `false` | `false` |
 | `disabledReason` | текст пояснення | немає |
 | `arrow` | `true`, `false` | `false` |
+| `fullWidth` | `true`, `false` | `false` |
 | `children` | текст кнопки | немає |
 
 Решта атрибутів звичайної кнопки (`onClick`, `type`, `aria-*`) передаються далі.
@@ -27,7 +28,7 @@ import * as ButtonStories from './Button.stories';
 ## Варіанти й стани
 
 - **primary.** Фон `ink`, текст `canvas`. Наведення: фон і межа стають `accent`.
-- **secondary.** Без заливки, межа `ink-muted`, текст `ink`. Наведення: фон `surface`, межа `ink`.
+- **secondary.** Без заливки, межа й текст `ink` (як на макеті). Наведення: фон `surface`.
 - **focus.** Видимий контур `accent` з відступом. Показується при навігації клавішею Tab.
 - **disabled.** Кнопка має `aria-disabled`, лишається в порядку Tab і не спрацьовує на клік. Фон `line`, текст `ink-muted`. Пояснення (`disabledReason`) прикріплене через `aria-describedby`, його читає скрінрідер.
 

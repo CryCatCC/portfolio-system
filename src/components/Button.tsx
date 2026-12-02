@@ -9,19 +9,26 @@ export type ButtonProps = Omit<ComponentPropsWithoutRef<"button">, "disabled"> &
   disabled?: boolean;
   /** Пояснення, чому кнопка вимкнена. Читається скрінрідером через `aria-describedby`. */
   disabledReason?: string;
-  /** Додає стрілку ↗ після тексту. */
+  /** Додає стрілку ↗ у правому краї кнопки, текст лишається ліворуч. */
   arrow?: boolean;
+  /** Розтягує кнопку на всю ширину контейнера. Ширину задає контейнер. */
+  fullWidth?: boolean;
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 border rounded-control text-button uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex items-center gap-2 border rounded-control text-button uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const variants = {
   primary: "bg-ink text-canvas border-ink hover:bg-accent hover:border-accent cursor-pointer",
-  secondary: "bg-transparent text-ink border-ink-muted hover:bg-surface hover:border-ink cursor-pointer",
+  secondary: "bg-transparent text-ink border-ink hover:bg-surface cursor-pointer",
 } as const;
 
 const disabledStyle = "bg-line text-ink-muted border-line cursor-not-allowed";
+
+const iconSizes = {
+  md: "size-4",
+  lg: "size-5",
+} as const;
 
 const sizes = {
   md: "px-6 py-3",
@@ -35,6 +42,7 @@ export function Button({
   disabled = false,
   disabledReason,
   arrow = false,
+  fullWidth = false,
   className = "",
   children,
   onClick,
@@ -52,10 +60,21 @@ export function Button({
         aria-disabled={disabled || undefined}
         aria-describedby={hasReason ? reasonId : rest["aria-describedby"]}
         onClick={disabled ? (event) => event.preventDefault() : onClick}
-        className={`${base} ${sizes[size]} ${disabled ? disabledStyle : variants[variant]} ${className}`.trim()}
+        className={`${base} ${arrow ? "justify-between" : "justify-center"} ${fullWidth ? "w-full" : ""} ${sizes[size]} ${disabled ? disabledStyle : variants[variant]} ${className}`.trim()}
       >
         {children}
-        {arrow && <span aria-hidden="true">↗</span>}
+        {arrow && (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            className={`${iconSizes[size]} shrink-0`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          >
+            <path d="M4 12 12 4M5.5 4H12v6.5" />
+          </svg>
+        )}
       </button>
       {hasReason && (
         <span id={reasonId} className="sr-only">
