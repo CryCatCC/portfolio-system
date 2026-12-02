@@ -1,0 +1,58 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as BookmarksStories from './Bookmarks.stories';
+
+<Meta of={BookmarksStories} />
+
+# Bookmarks
+
+Закладки журналу: навігація між розділами сайту (About, три проєкти, Contact). Показують, де користувач зараз, і ведуть до інших розділів.
+
+<Canvas of={BookmarksStories.Playground} />
+
+<Controls of={BookmarksStories.Playground} />
+
+## Параметри
+
+| параметр | значення | за замовчуванням |
+| --- | --- | --- |
+| `items` | список закладок: `label`, `href`, `tone`, обовʼязковий | немає |
+| `activeHref` | адреса активної закладки | немає активної |
+| `label` | підпис навігації для скрінрідера | `Sections` |
+
+Колір закладки (`tone`): `line` для About і Contact, `flower`, `recipes`, `map` для трьох проєктів.
+
+## Стани
+
+- **default.** About і Contact: фон `line`, текст `ink`. Проєкти: фон `project-flower`, `project-recipes`, `project-map`, текст `canvas`.
+- **hover.** Закладка трохи виступає вгору. About і Contact ще й світлішають до `surface`.
+- **focus.** Видимий контур `accent` з відступом. Показується при навігації клавішею Tab.
+- **активна.** Виступає вище за інші й має `aria-current="page"`, тому скрінрідер називає її поточною.
+
+## Вузький екран
+
+Закладки не переносяться на новий рядок, а прокручуються вбік, щоб усі лишалися на одній лінії зверху. Перевіряй у Storybook через Viewport у тулбарі.
+
+## Токени
+
+Кольори: `line`, `surface`, `ink`, `canvas`, `project-flower`, `project-recipes`, `project-map`, `accent`. Текст: `text-label`. Відступи: кроки 4, 2, 3 (виступ при hover) і 4 (активна), проміжок між закладками 2.
+
+## Коли використовувати
+
+- Один раз на сторінці, над обкладинкою журналу чи у шапці.
+- Тримай у списку не більше шести закладок, бо на вузькому екрані вони прокручуються.
+- Кожна закладка має вести до реального розділу; для сторінок, яких ще немає, роби якорі.
+
+## Як взяти в код
+
+```tsx
+import { Bookmarks } from "@/components/Bookmarks";
+
+<Bookmarks
+  activeHref="#flower-shop"
+  items={[
+    { label: "About", href: "#about", tone: "line" },
+    { label: "01. Flower Shop", href: "#flower-shop", tone: "flower" },
+    { label: "Contact", href: "#contact", tone: "line" },
+  ]}
+/>
+```
