@@ -36,7 +36,7 @@ export default function Home() {
             of view.
           </p>
           <div className="w-70 max-w-full">
-            <Button href="#cases" variant="secondary" size="lg" arrow fullWidth>
+            <Button href="#about" variant="secondary" size="lg" arrow fullWidth>
               Open portfolio
             </Button>
           </div>
