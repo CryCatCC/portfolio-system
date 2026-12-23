@@ -55,7 +55,7 @@
 Лежать у `src/components/`, поруч `.stories.tsx` (один `Playground` з Controls) і `.mdx` (Docs). Імпорт: `@/components/Button`.
 
 - `Button`: `variant` primary/secondary, `size` md/lg, `arrow`, `fullWidth`, `href` (стає посиланням), `disabled` + `disabledReason`. Hover: primary стає прозорою з межею `ink`, secondary чорною з текстом `canvas`.
-- `Field`: підпис над полем, `error` + `errorMessage`, `disabled`. Hover: межа `ink`; помилка: `danger`.
+- `Field`: підпис над полем, `multiline` (textarea), `error` + `errorMessage` (з прихованим префіксом `errorPrefix`), власний `id`, `autoComplete`, `disabled`. Hover: межа `ink`; помилка: `danger`.
 - `Card`: посилання з обкладинкою (`aspect-cover`), `label`, `title`, `description`, `cover`. Hover: рамка `ink`.
 - `SocialButton`: кругла 40 px, `icon` mail/linkedin/behance, `label` обовʼязковий.
 - `LanguageSwitch`: `value` en/ua, `onChange`. Переклад тексту сторінка ще не робить.

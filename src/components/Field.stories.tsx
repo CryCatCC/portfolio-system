@@ -10,6 +10,10 @@ const meta = {
     defaultValue: { control: "text" },
     error: { control: "boolean" },
     errorMessage: { control: "text" },
+    errorPrefix: { control: "text" },
+    multiline: { control: "boolean" },
+    id: { control: "text" },
+    autoComplete: { control: "text" },
     disabled: { control: "boolean" },
   },
   args: {
@@ -18,10 +22,17 @@ const meta = {
     defaultValue: "",
     error: false,
     errorMessage: "Введіть пошту у форматі name@example.com.",
+    errorPrefix: "Помилка:",
+    multiline: false,
+    id: "",
+    autoComplete: "email",
     disabled: false,
   },
   // key змушує поле перемалюватись, коли змінюється значення в Controls.
-  render: (args) => <Field key={String(args.defaultValue)} {...args} />,
+  // Порожній id у Controls означає «згенеруй сам», тому його не передаємо.
+  render: ({ id, ...args }) => (
+    <Field key={`${args.defaultValue}-${args.multiline}`} {...args} id={id || undefined} />
+  ),
 } satisfies Meta<typeof Field>;
 
 export default meta;

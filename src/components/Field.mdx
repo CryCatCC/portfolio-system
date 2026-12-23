@@ -5,7 +5,7 @@ import * as FieldStories from './Field.stories';
 
 # Field
 
-Однорядкове текстове поле з підписом над ним: імʼя, пошта, тема повідомлення.
+Текстове поле з підписом над ним: однорядкове (імʼя, пошта) або багаторядкове (`multiline`, повідомлення).
 
 <Canvas of={FieldStories.Playground} />
 
@@ -20,9 +20,13 @@ import * as FieldStories from './Field.stories';
 | `defaultValue` | початкове значення (стан «заповнене») | порожньо |
 | `error` | `true`, `false` | `false` |
 | `errorMessage` | текст помилки під полем | немає |
+| `errorPrefix` | візуально прихований префікс перед текстом помилки, його читає скрінрідер | `Помилка:` |
+| `multiline` | `true` робить поле багаторядковим (`textarea`, 4 рядки, розтягується вниз) | `false` |
+| `id` | власний id поля, щоб зведення помилок вело на нього (`href="#id"`) | генерується |
+| `autoComplete` | що підставити браузеру: `name`, `email`, `off` | немає |
 | `disabled` | `true`, `false` | `false` |
 
-Решта атрибутів звичайного `input` (`type`, `name`, `required`, `onChange`) передаються далі.
+Решта атрибутів звичайного `input` (`type`, `name`, `required`, `onChange`) або, для `multiline`, `textarea` (`rows`, `maxLength`) передаються далі.
 
 ## Стани
 
@@ -30,7 +34,7 @@ import * as FieldStories from './Field.stories';
 - **hover.** Межа стає `ink`.
 - **focus.** Видимий контур `accent` з відступом.
 - **заповнене.** Текст `ink`. Показується, коли задано `defaultValue` або користувач ввів текст.
-- **error.** Межа `danger`, під полем текст помилки кольору `danger`. Поле має `aria-invalid`, а текст помилки звʼязаний з ним через `aria-describedby`, тому його читає скрінрідер.
+- **error.** Межа `danger`, під полем текст помилки кольору `danger`. Поле має `aria-invalid`, а текст помилки звʼязаний з ним через `aria-describedby` і починається з прихованого префікса («Помилка:»), тому скрінрідер читає його як помилку.
 - **disabled.** Фон `canvas`, межа `line`, текст `ink-muted`, поле недоступне для введення й для Tab.
 
 ## Токени
@@ -39,11 +43,11 @@ import * as FieldStories from './Field.stories';
 
 ## Коли використовувати
 
-- Для введення короткого тексту у формі.
+- Для введення тексту у формі: короткого (однорядкове) чи довшого (`multiline`).
 - Підпис пиши завжди: підказка (`placeholder`) його не замінює.
 - Текст помилки має пояснювати, що виправити, а не лише що не так.
 
-Не використовуй для довгого тексту: для цього потрібне багаторядкове поле.
+Для зведення помилок над формою задай полям власний `id` і веди посилання зі зведення на `#id`. Для імені, пошти й інших відомих даних задавай `autoComplete`.
 
 ## Як взяти в код
 
@@ -52,9 +56,13 @@ import { Field } from "@/components/Field";
 
 <Field label="Email" type="email" name="email" placeholder="name@example.com" />
 
+<Field label="Message" name="message" multiline maxLength={1000} />
+
 <Field
   label="Email"
+  id="email"
   type="email"
+  autoComplete="email"
   defaultValue="tania"
   error
   errorMessage="Введіть пошту у форматі name@example.com."
