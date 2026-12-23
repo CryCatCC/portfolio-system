@@ -80,7 +80,7 @@
 ## Посилання
 
 - План сайту: `docs/myplan.md`.
-- Опис головної сторінки по секціях (id, зміст, поведінка на 375/768/1024/1440): `docs/homepage.md`.
+- Опис головної як журналу, по сторінках (id, зміст, гортання, поведінка на 375/768/1024/1440): `docs/homepage.md`.
 - Токени з причинами: `docs/tokens.md`; сира чернетка з Figma: `docs/tokens-draft.md`.
 - Storybook: `npm run storybook` (http://localhost:6006), токени в Foundations/Tokens.
 - Макет першого екрана: Figma, файл `fmer13yGrV9dmyAUCJa0Ne`, фрейм `84-200`.
