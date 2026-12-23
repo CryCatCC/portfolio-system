@@ -13,7 +13,7 @@ const skills = [
 /** Про мене: перший розворот після обкладинки. Ліворуч текст, праворуч перелік навичок. */
 export function About() {
   return (
-    <section id="about" className="mx-auto flex min-h-0 w-full max-w-content flex-1 flex-col gap-8 py-4">
+    <section id="about" className="mx-auto flex min-h-0 w-full max-w-content flex-1 flex-col gap-8 py-4 lg:overflow-y-auto">
       <Bookmarks items={bookmarkItems} activeHref="#about" label="Portfolio sections" className="max-w-105" />
 
       <div className="grid gap-8 lg:grid-cols-2">
