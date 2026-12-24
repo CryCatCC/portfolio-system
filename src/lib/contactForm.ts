@@ -1,3 +1,6 @@
+/** Адреса, на яку приходять заявки. Показується й у тексті збою надсилання. */
+export const CONTACT_EMAIL = "tetiana.ch.design@gmail.com";
+
 /** Тексти форми заявки (англійською, за таблицею Тані). Нових текстів не вигадуємо: чого тут немає, того на формі немає. */
 export const contactTexts = {
   labels: { name: "Name", email: "Email", message: "Message" },
@@ -15,8 +18,7 @@ export const contactTexts = {
     messageTooLong: "Message must be 1000 characters or fewer.",
   },
   success: "Message sent. I will reply to the email you entered within one business day.",
-  // Збій надсилання: лист ще не надсилається, текст знадобиться на наступному кроці.
-  failure: "The message was not sent because of a technical error. Try again in a few minutes.",
+  failure: `The message was not sent because of a technical error. Try again in a few minutes or write to me at ${CONTACT_EMAIL}.`,
   honeypotLabel: "Do not fill in this field",
 } as const;
 
@@ -30,7 +32,7 @@ export type ContactValues = Record<ContactField, string>;
 export type ContactErrors = Partial<Record<ContactField, string>>;
 
 export type ContactState = {
-  status: "idle" | "error" | "success";
+  status: "idle" | "error" | "failed" | "success";
   errors: ContactErrors;
   /** Введене людиною: підставляється назад у поля, бо React 19 скидає некеровані поля після action. */
   values: ContactValues;

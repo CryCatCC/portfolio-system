@@ -25,7 +25,7 @@ const fieldIds: Record<ContactField, string> = {
 
 const fieldOrder: ContactField[] = ["name", "email", "message"];
 
-/** Контакти: остання сторінка журналу, картка-відповідь. Лист поки не надсилається. */
+/** Контакти: остання сторінка журналу, картка-відповідь. Заявку надсилає серверна функція `submitContact`. */
 export function Contact() {
   const summaryRef = useRef<HTMLDivElement>(null);
 
@@ -73,6 +73,12 @@ export function Contact() {
           <div role="status" className={state.status === "success" ? "border border-line bg-surface p-6" : ""}>
             {state.status === "success" && <p className="text-body text-ink">{contactTexts.success}</p>}
           </div>
+
+          {state.status === "failed" && (
+            <div role="alert" className="border border-danger bg-surface p-4">
+              <p className="text-label text-danger">{contactTexts.failure}</p>
+            </div>
+          )}
 
           {state.status !== "success" && (
             <form
