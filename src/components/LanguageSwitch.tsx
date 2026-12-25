@@ -20,7 +20,7 @@ const options: { value: Language; label: string; name: string }[] = [
 ];
 
 const item =
-  "text-label transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex min-h-6 min-w-6 items-center justify-center text-label transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /** Перемикач мови сайту: ENG / UA. Активна мова темна, неактивна приглушена. */
 export function LanguageSwitch({

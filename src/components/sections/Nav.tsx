@@ -49,7 +49,7 @@ export function Nav() {
       <Link
         href="/"
         aria-current={onCover ? "page" : undefined}
-        className={`text-label text-ink ${focusRing}`}
+        className={`-my-2 block py-2 text-label text-ink ${focusRing}`}
       >
         TETIANA CH
       </Link>
@@ -77,7 +77,7 @@ export function Nav() {
         className={`${open ? "flex" : "hidden lg:flex"} absolute inset-x-0 top-full flex-col gap-4 border border-line bg-surface p-4 lg:static lg:ml-auto lg:flex-row lg:items-center lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0`}
       >
         <LanguageSwitch value={language} onChange={setLanguage} />
-        <Button href="/#contact" arrow>
+        <Button href="/#contact" arrow className="max-lg:py-4">
           Let&apos;s talk
         </Button>
       </div>

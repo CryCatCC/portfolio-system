@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { useHash } from "./useHash";
 
 export type MagazinePage = {
@@ -19,12 +19,11 @@ export function Magazine({ pages }: MagazineProps) {
   const hash = useHash();
   const activeId = pages.some((page) => page.id === hash) ? hash : pages[0].id;
 
-  const previousId = useRef(activeId);
+  // Next після завантаження прокручує сторінку до якоря (`#about`) і ховає шапку на вузькому екрані.
+  // Тому при кожній зміні сторінки, зокрема першій, повертаємось нагору після цієї прокрутки.
   useEffect(() => {
-    if (previousId.current !== activeId) {
-      previousId.current = activeId;
-      window.scrollTo(0, 0);
-    }
+    const timer = window.setTimeout(() => window.scrollTo(0, 0), 100);
+    return () => window.clearTimeout(timer);
   }, [activeId]);
 
   return (
