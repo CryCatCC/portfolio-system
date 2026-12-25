@@ -11,7 +11,7 @@ export function HeaderControls() {
   return (
     <div className="flex items-center gap-6">
       <LanguageSwitch value={language} onChange={setLanguage} />
-      <Button href="#contact" arrow>
+      <Button href="/#contact" arrow>
         Let&apos;s talk
       </Button>
     </div>

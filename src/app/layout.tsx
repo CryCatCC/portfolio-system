@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Nav } from "@/components/sections/Nav";
+import { Ribbon } from "@/components/sections/Ribbon";
 import { inter } from "./fonts";
 import "./globals.css";
 
@@ -10,7 +12,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="uk" className={inter.variable}>
-      <body>{children}</body>
+      <body>
+        <div className="fit-screen relative flex min-h-screen flex-col px-8 lg:h-dvh lg:min-h-0 lg:overflow-hidden lg:px-gutter">
+          <Nav />
+          {children}
+          <Ribbon />
+        </div>
+      </body>
     </html>
   );
 }
