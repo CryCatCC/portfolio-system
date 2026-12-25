@@ -80,6 +80,7 @@
 - Сторінки журналу лежать у `src/components/sections/` (`Nav`, `Cover`, `About`, `Contact`, `Ribbon`), кожна з `id` з `docs/homepage.md`. Вони не компоненти системи, історій у Storybook не мають. Те саме для каркаса журналу `src/components/Magazine.tsx`: він показує одну сторінку за хешем адреси (`#about`).
 
 - Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють. Посилання в них пиши з `/` (`/#contact`).
+- Навігація: `src/components/sections/Nav.tsx` з `'use client'` лише в ньому (`layout.tsx` лишається серверним). Пункти (About, Contact) у `navItems.ts`, шапка й футер беруть їх звідти. Активний пункт за хешем (`useHash`), не `usePathname`: сторінки журналу живуть на одній адресі. На 375 і 768 пункти в меню-disclosure (`aria-expanded`, Escape, поле не менше 44×44 px), на 1024 і 1440 у рядок.
 
 ## Форма заявки
 
