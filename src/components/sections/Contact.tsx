@@ -5,7 +5,9 @@ import { submitContact } from "@/app/actions";
 import { Bookmarks } from "@/components/Bookmarks";
 import { Button } from "@/components/Button";
 import { Field } from "@/components/Field";
+import { SocialButton } from "@/components/SocialButton";
 import {
+  CONTACT_EMAIL,
   HONEYPOT_NAME,
   contactTexts,
   initialContactState,
@@ -24,6 +26,8 @@ const fieldIds: Record<ContactField, string> = {
 };
 
 const fieldOrder: ContactField[] = ["name", "email", "message"];
+
+const soon = "Coming soon.";
 
 /** Контакти: остання сторінка журналу, картка-відповідь. Заявку надсилає серверна функція `submitContact`. */
 export function Contact() {
@@ -66,8 +70,38 @@ export function Contact() {
     <section id="contact" className="mx-auto flex min-h-0 w-full max-w-content flex-1 flex-col gap-8 py-4 lg:overflow-y-auto">
       <Bookmarks items={bookmarkItems} activeHref="#contact" label="Portfolio sections" className="max-w-105" />
 
-      <div className="grid gap-8 lg:grid-cols-2">
-        <h1 className="text-heading text-ink">Contact</h1>
+      <section id="contact-intro" aria-labelledby="contact-intro-title" className="flex shrink-0 flex-col gap-4">
+        <h1 id="contact-intro-title" className="text-heading text-ink">
+          Contact
+        </h1>
+        <p className="text-lead text-ink-muted">
+          Tell me about your project or just write. I reply within one business day.
+        </p>
+      </section>
+
+      <section
+        id="contact-channels"
+        aria-label="Ways to reach me"
+        className="flex shrink-0 flex-col gap-4 lg:flex-row lg:gap-8"
+      >
+        <div className="flex items-center gap-3">
+          <SocialButton icon="mail" label="Write an email" href={`mailto:${CONTACT_EMAIL}`} />
+          <span className="text-label text-ink">Email</span>
+        </div>
+        <div className="flex items-center gap-3">
+          <SocialButton icon="linkedin" label="LinkedIn" href="#contact" disabled disabledReason={soon} />
+          <span className="text-label text-ink-muted">LinkedIn</span>
+        </div>
+        <div className="flex items-center gap-3">
+          <SocialButton icon="behance" label="Behance" href="#contact" disabled disabledReason={soon} />
+          <span className="text-label text-ink-muted">Behance</span>
+        </div>
+      </section>
+
+      <section id="contact-form" aria-labelledby="contact-form-title" className="grid shrink-0 gap-8 lg:grid-cols-2">
+        <h2 id="contact-form-title" className="text-lead text-ink">
+          Or write here
+        </h2>
 
         <div className="flex w-full max-w-105 flex-col gap-6 md:mx-auto lg:mx-0">
           <div role="status" className={state.status === "success" ? "border border-line bg-surface p-6" : ""}>
@@ -160,7 +194,7 @@ export function Contact() {
             </form>
           )}
         </div>
-      </div>
+      </section>
     </section>
   );
 }

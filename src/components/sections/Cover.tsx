@@ -3,6 +3,7 @@ import { Bookmarks } from "@/components/Bookmarks";
 import { Button } from "@/components/Button";
 import { SocialButton } from "@/components/SocialButton";
 import coverMagazine from "@/assets/cover-magazine.webp";
+import { CONTACT_EMAIL } from "@/lib/contactForm";
 import { bookmarkItems } from "./bookmarkItems";
 
 /** Обкладинка: перша сторінка журналу. */
@@ -31,9 +32,9 @@ export function Cover() {
           </Button>
         </div>
         <div className="flex gap-4 lg:fixed lg:top-1/2 lg:left-5 lg:-translate-y-1/2 lg:flex-col">
-          <SocialButton icon="mail" label="Email" href="#contact" />
-          <SocialButton icon="linkedin" label="LinkedIn" href="#contact" />
-          <SocialButton icon="behance" label="Behance" href="#contact" />
+          <SocialButton icon="mail" label="Email" href={`mailto:${CONTACT_EMAIL}`} />
+          <SocialButton icon="linkedin" label="LinkedIn" href="#contact" disabled disabledReason="Coming soon." />
+          <SocialButton icon="behance" label="Behance" href="#contact" disabled disabledReason="Coming soon." />
         </div>
       </div>
 
