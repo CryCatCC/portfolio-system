@@ -1,5 +1,4 @@
 import { Bookmarks } from "@/components/Bookmarks";
-import { Button } from "@/components/Button";
 import { bookmarkItems } from "./bookmarkItems";
 
 const facts = [
@@ -54,17 +53,6 @@ export function About() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section id="about-cta" aria-labelledby="about-cta-title" className="flex shrink-0 flex-col items-start gap-4">
-        <h2 id="about-cta-title" className="text-lead text-ink">
-          Tell me about your project
-        </h2>
-        <div className="w-full md:w-fit">
-          <Button href="/#contact" variant="secondary" arrow fullWidth>
-            Write to me
-          </Button>
-        </div>
       </section>
       </div>
       </div>
