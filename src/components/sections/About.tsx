@@ -13,9 +13,11 @@ const facts = [
 /** Про мене: сторінка журналу. Секції зверху вниз: вступ, досвід, кілька фактів, заклик. */
 export function About() {
   return (
-    <section id="about" className="mx-auto flex min-h-0 w-full max-w-content flex-1 flex-col gap-8 py-4 lg:overflow-y-auto">
+    <section id="about" className="mx-auto flex min-h-0 w-full max-w-content flex-1 flex-col gap-8 py-4">
       <Bookmarks items={bookmarkItems} activeHref="#about" label="Portfolio sections" className="max-w-105 shrink-0" />
 
+      <div className="grid gap-8 lg:grid-cols-2">
+      <div className="flex flex-col gap-8">
       <section id="about-intro" aria-labelledby="about-intro-title" className="flex max-w-prose shrink-0 flex-col gap-6">
         <h1 id="about-intro-title" className="text-heading text-ink">
           I design interfaces where new users don&apos;t get lost
@@ -38,11 +40,14 @@ export function About() {
         </p>
       </section>
 
+      </div>
+
+      <div className="flex flex-col gap-8">
       <section id="about-facts" aria-labelledby="about-facts-title" className="flex shrink-0 flex-col gap-4">
         <h2 id="about-facts-title" className="text-lead text-ink">
           A few facts about me
         </h2>
-        <ul className="grid border-t border-line lg:grid-cols-2 lg:gap-x-8">
+        <ul className="flex flex-col border-t border-line">
           {facts.map((fact) => (
             <li key={fact} className="border-b border-line py-3 text-body text-ink">
               {fact}
@@ -51,7 +56,7 @@ export function About() {
         </ul>
       </section>
 
-      <section id="about-cta" aria-labelledby="about-cta-title" className="flex shrink-0 flex-col items-start gap-4 pb-8">
+      <section id="about-cta" aria-labelledby="about-cta-title" className="flex shrink-0 flex-col items-start gap-4">
         <h2 id="about-cta-title" className="text-lead text-ink">
           Tell me about your project
         </h2>
@@ -61,6 +66,8 @@ export function About() {
           </Button>
         </div>
       </section>
+      </div>
+      </div>
     </section>
   );
 }
