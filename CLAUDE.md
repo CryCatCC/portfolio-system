@@ -77,7 +77,7 @@
 - Новий файл компонента: перезапусти `npm run dev` і `npm run storybook`, інакше нові класи не зʼявляться.
 - Посилання на ще не створені сторінки роби якорями (`#contact`), не лінками на 404.
 - Ширини курсу в класах Tailwind: 375 без префікса, 768 `md:`, 1024 `lg:`, 1440 `xl:` (діє від 1280). `sm:` і `2xl:` не використовуй.
-- Сторінки журналу лежать у `src/components/sections/` (`Nav`, `Cover`, `About`, `Contact`, `Ribbon`), кожна з `id` з `docs/homepage.md`. Вони не компоненти системи, історій у Storybook не мають. Те саме для каркаса журналу `src/components/Magazine.tsx`: він показує одну сторінку за хешем адреси (`#about`).
+- Сторінки журналу лежать у `src/components/sections/` (`Nav`, `Cover`, `About`, `Contact`, `Ribbon`), кожна з `id` з `docs/homepage.md` (About і Contact ще з `docs/about.md` і `docs/contact.md`). Вони не компоненти системи, історій у Storybook не мають. Те саме для каркаса журналу `src/components/Magazine.tsx`: він показує одну сторінку за хешем адреси (`#about`).
 
 - Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють. Посилання в них пиши з `/` (`/#contact`).
 - Навігація: `src/components/sections/Nav.tsx` з `'use client'` лише в ньому (`layout.tsx` лишається серверним). Пунктів About і Contact у шапці й футері немає: сторінки перемикають закладки журналу. На 375 і 768 мова й «Let's talk» у меню-disclosure (`aria-expanded`, Escape, поле не менше 44×44 px), на 1024 і 1440 у рядок.
@@ -97,6 +97,8 @@
 - План сайту: `docs/myplan.md`.
 - Опис головної як журналу, по сторінках (id, зміст, гортання, поведінка на 375/768/1024/1440): `docs/homepage.md`.
 - Спільне для всіх сторінок (шапка `nav`, нижня стрічка `ribbon`, обгортка): `docs/layout.md`.
+- Сторінка «Про мене» (секції `about-intro`, `about-experience`, `about-facts`): `docs/about.md`.
+- Сторінка «Контакти» (секції `contact-intro`, `contact-channels`, `contact-form`, форма заявки): `docs/contact.md`.
 - Токени з причинами: `docs/tokens.md`; сира чернетка з Figma: `docs/tokens-draft.md`.
 - Storybook: `npm run storybook` (http://localhost:6006), токени в Foundations/Tokens.
 - Макет першого екрана: Figma, файл `fmer13yGrV9dmyAUCJa0Ne`, фрейм `84-200`.
