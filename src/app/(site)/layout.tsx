@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Nav } from "@/components/sections/Nav";
 import { Ribbon } from "@/components/sections/Ribbon";
-import { inter } from "./fonts";
-import "./globals.css";
+import { inter } from "../fonts";
+import "../globals.css";
 
 export const metadata: Metadata = {
   title: "Portfolio",

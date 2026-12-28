@@ -4,7 +4,7 @@
 
 ## Проєкт і стек
 
-Сайт-портфоліо junior UI/UX-дизайнерки. Зараз готовий перший екран (`src/app/page.tsx`).
+Сайт-портфоліо junior UI/UX-дизайнерки. Зараз готовий перший екран (`src/app/(site)/page.tsx`).
 
 - Next.js (App Router), TypeScript, Tailwind CSS v4 (токени в `@theme`).
 - Шрифт Inter (latin + cyrillic), підключений у `src/app/fonts.ts`.
@@ -79,9 +79,19 @@
 - Ширини курсу в класах Tailwind: 375 без префікса, 768 `md:`, 1024 `lg:`, 1440 `xl:` (діє від 1280). `sm:` і `2xl:` не використовуй.
 - Сторінки журналу лежать у `src/components/sections/` (`Nav`, `Cover`, `About`, `Contact`, `Ribbon`), кожна з `id` з `docs/homepage.md` (About і Contact ще з `docs/about.md` і `docs/contact.md`). Вони не компоненти системи, історій у Storybook не мають. Те саме для каркаса журналу `src/components/Magazine.tsx`: він показує одну сторінку за хешем адреси (`#about`).
 
-- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють. Посилання в них пиши з `/` (`/#contact`).
+- Шапка і футер — лише в `src/app/(site)/layout.tsx`, сторінки їх не повторюють. Посилання в них пиши з `/` (`/#contact`).
 - Навігація: `src/components/sections/Nav.tsx` з `'use client'` лише в ньому (`layout.tsx` лишається серверним). Пунктів About і Contact у шапці й футері немає: сторінки перемикають закладки журналу. На 375 і 768 мова й «Let's talk» у меню-disclosure (`aria-expanded`, Escape, поле не менше 44×44 px), на 1024 і 1440 у рядок.
 - About і Contact на 1024 і 1440 вміщаються без прокручування (перевірено на 1920×860, 1440×900, 1024×768).
+
+## Кейси і CMS (Keystatic)
+
+- Keystatic у локальному режимі (`storage: { kind: "local" }`), GitHub підключимо пізніше. Адмінка: `npm run dev`, потім http://localhost:3000/keystatic.
+- Конфіг і колекція `work`: `keystatic.config.tsx` у корені. Поля: назва, slug (латиниця, цифри й дефіс, перевірка регулярним виразом), роль, рік, порядок, теги, короткий опис, обкладинка, опис обкладинки, картинка для шерингу, чернетка, текст кейсу (`fields.markdoc`). Контент-модель з прикладами: `docs/cases/content-model.md`.
+- Самі кейси лежать у `content/work/<slug>.mdoc` (з'являються, коли кейс збережено в адмінці). Картинки кейсів: `public/images/work/<slug>/`. Це виняток із правила про `src/assets`: так кладе Keystatic, і в конфігу шлях пишемо без `{slug}`.
+- Чернетки кейсів і підготовлені картинки (до завантаження в адмінку): `docs/cases/*.md` і `src/assets/cases/<кейс>/`. Це вихідні файли, на сайт вони не йдуть.
+- Два кореневі layout через route groups, адреси сторінок не змінюються: `src/app/(site)/layout.tsx` для сайту (шапка, футер, шрифт, `globals.css`) і `src/app/(admin)/layout.tsx` для адмінки (голі `html` і `body`, без стилів сайту). Сторінка адмінки: `src/app/(admin)/keystatic/`, API: `src/app/(admin)/api/keystatic/[...params]/route.ts`.
+- Спільні файли лишаються в `src/app`: `globals.css`, `fonts.ts`, `actions.ts` (на них посилаються Storybook і форма). Нові сторінки сайту клади в `src/app/(site)/`.
+- Збірка проходить без `Suspense` навколо адмінки. Якщо колись впаде на `/keystatic` з помилкою про Suspense, у layout адмінки загорни компонент з `await connection()` (`next/server`) у `<Suspense>`.
 
 ## Форма заявки
 
