@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { Bookmarks } from "@/components/Bookmarks";
 import { getBookmarkItems } from "@/components/sections/bookmarkItems";
 import { CaseGrid } from "@/components/sections/CaseGrid";
 import { getVisibleCases } from "@/lib/cases";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Work",
   description: "Case studies by Tetiana CH, a junior UI/UX designer.",
-};
+});
 
 /** Список кейсів. Чернеток тут немає: їх відсікає `getVisibleCases`. */
 export default async function WorkPage() {

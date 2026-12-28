@@ -7,6 +7,7 @@ import { getBookmarkItems } from "@/components/sections/bookmarkItems";
 import { CaseBody } from "@/components/sections/CaseBody";
 import { CaseGrid } from "@/components/sections/CaseGrid";
 import { getCase, getVisibleCases } from "@/lib/cases";
+import { pageMetadata } from "@/lib/seo";
 
 // Збираємо лише опубліковані кейси. Чернетка сюди не потрапляє.
 export async function generateStaticParams() {
@@ -21,16 +22,14 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const item = await getCase(slug);
   if (!item) return {};
-  return {
+  // Заголовок сторінки й og:title: назва кейсу. Опис: короткий опис. Картинка: поле OG з адмінки,
+  // а коли воно порожнє, спільна `public/og-default.jpg`.
+  return pageMetadata({
     title: item.title,
     description: item.summary,
-    openGraph: {
-      title: item.title,
-      description: item.summary,
-      type: "article",
-      images: item.ogImage ? [{ url: item.ogImage, width: 1200, height: 630 }] : undefined,
-    },
-  };
+    image: item.ogImage ? { url: item.ogImage, width: 1200, height: 630, alt: item.title } : null,
+    type: "article",
+  });
 }
 
 // params читаємо всередині <Suspense>: так Next збирає статичну оболонку сторінки заздалегідь.

@@ -98,6 +98,7 @@
 - Текст кейсу малюється з Markdoc: `src/lib/caseMarkdoc.ts` (дерево в JSON) і `src/components/sections/CaseBody.tsx` (компоненти). Картинкам `next/image` дають справжні `width` і `height` з файлу в `public/` (`src/lib/imageSize.ts`, пакет `image-size`), тому картинки будь-яких пропорцій не ламають верстку.
 - Блоки «Other work» під кейсом і список беруть картки з `src/components/sections/CaseGrid.tsx` (компонент `Card`). Тексти сторінок англійською, як і решта сайту.
 - У шапці пункту «Work» немає. Нижня стрічка на `/work` і `/work/<кейс>` показує «03 — Work».
+- SEO: `src/lib/seo.ts`. `SITE_URL` (живий сайт `https://portfolio-system-six-rho.vercel.app/`) іде в `metadataBase` у `src/app/(site)/layout.tsx`, там же запасні метадані зі спільною картинкою `public/og-default.jpg` (зараз тимчасова, 1200×630, заміни її своєю під тим самим іменем). Кожна сторінка задає title, description, og:title, og:description і картинку через `pageMetadata({ title, description, image?, type? })`: Next не зливає `openGraph` сторінки з layout, а заміняє його повністю, тому без помічника картинка загубилась би. Кейс бере title з назви, description з короткого опису, картинку з поля OG, а коли його немає, спільну. Title має `/`, `/work` і кейси; About і Contact це сторінки журналу на `/`, окремих адрес `/about` і `/contact` немає.
 - Збірка проходить без `Suspense` навколо адмінки. Якщо колись впаде на `/keystatic` з помилкою про Suspense, у layout адмінки загорни компонент з `await connection()` (`next/server`) у `<Suspense>`.
 
 ## Форма заявки

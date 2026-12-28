@@ -4,6 +4,13 @@ import { getBookmarkItems } from "@/components/sections/bookmarkItems";
 import { Contact } from "@/components/sections/Contact";
 import { Cover } from "@/components/sections/Cover";
 import { getVisibleCases } from "@/lib/cases";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Tetiana CH, junior UI/UX designer",
+  description:
+    "Portfolio of Tetiana CH, a junior UI/UX designer: case studies in web and mobile design, process and contact.",
+});
 
 export default async function Home() {
   // Закладки проєктів будуються з опублікованих кейсів: чернеток у них немає.
