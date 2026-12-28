@@ -85,7 +85,8 @@
 
 ## Кейси і CMS (Keystatic)
 
-- Keystatic у локальному режимі (`storage: { kind: "local" }`), GitHub підключимо пізніше. Адмінка: `npm run dev`, потім http://localhost:3000/keystatic.
+- Режим Keystatic обирає `keystatic.config.tsx`: на живому сайті (продакшен-збірка) GitHub, репозиторій `CryCatCC/portfolio-system`, збереження йдуть одразу в `main`, без гілок. Локально в `npm run dev` за замовчуванням локальний режим. Щоб один раз створити GitHub App з локальної адмінки, запусти dev із змінною `NEXT_PUBLIC_KEYSTATIC_GITHUB=1` (PowerShell: `$env:NEXT_PUBLIC_KEYSTATIC_GITHUB = "1"; npm run dev`) і відкрий http://127.0.0.1:3000/keystatic (саме 127.0.0.1, тому в `next.config.ts` є `allowedDevOrigins`). Звичайна адмінка: `npm run dev`, потім http://localhost:3000/keystatic.
+- Змінні GitHub-режиму: `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`: у `.env.local` локально й у змінних середовища на Vercel. У код їх не записуємо. Обробник API (`src/app/(admin)/api/keystatic/[...params]/route.ts`) створюється при першому запиті, а не під час збірки, тому `npm run build` проходить і без цих змінних. Адмінку в продакшені не вимикаємо.
 - Конфіг і колекція `work`: `keystatic.config.tsx` у корені. Поля: назва, slug (латиниця, цифри й дефіс, перевірка регулярним виразом), роль, рік, порядок, теги, короткий опис, обкладинка, опис обкладинки, картинка для шерингу, чернетка, текст кейсу (`fields.markdoc`). Контент-модель з прикладами: `docs/cases/content-model.md`.
 - Самі кейси лежать у `content/work/<slug>.mdoc` (з'являються, коли кейс збережено в адмінці). Картинки кейсів: `public/images/work/<slug>/`. Це виняток із правила про `src/assets`: так кладе Keystatic, і в конфігу шлях пишемо без `{slug}`.
 - Чернетки кейсів і підготовлені картинки (до завантаження в адмінку): `docs/cases/*.md` і `src/assets/cases/<кейс>/`. Це вихідні файли, на сайт вони не йдуть.

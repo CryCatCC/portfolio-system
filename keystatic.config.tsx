@@ -8,10 +8,16 @@ const IMAGE_PUBLIC_PATH = "/images/work/";
 // Lowercase latin letters and digits, words separated by single hyphens.
 const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
+// GitHub mode on the live site (a production build), local mode in `npm run dev`.
+// To create the GitHub App from the local admin, start dev once with
+// NEXT_PUBLIC_KEYSTATIC_GITHUB=1: that variable switches local dev to GitHub mode too.
+// NODE_ENV and NEXT_PUBLIC_* are fixed at build time, so the browser part of the admin sees the same value.
+const useGitHub = process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
+
 export default config({
   locale: "en-US",
-  // Local mode: files are saved on this computer. GitHub storage comes later.
-  storage: { kind: "local" },
+  // Saves go straight to the default branch (main) of the repository, no extra branches.
+  storage: useGitHub ? { kind: "github", repo: "CryCatCC/portfolio-system" } : { kind: "local" },
   ui: {
     brand: { name: "Portfolio" },
     navigation: ["work"],
