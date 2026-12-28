@@ -6,6 +6,7 @@ import { Bookmarks } from "@/components/Bookmarks";
 import { getBookmarkItems } from "@/components/sections/bookmarkItems";
 import { CaseBody } from "@/components/sections/CaseBody";
 import { CaseGrid } from "@/components/sections/CaseGrid";
+import { PreviewBanner } from "@/components/sections/PreviewBanner";
 import { getCase, getVisibleCases } from "@/lib/cases";
 import { pageMetadata } from "@/lib/seo";
 
@@ -57,6 +58,7 @@ async function CaseContent({ params }: { params: PageProps<"/work/[slug]">["para
 
   return (
     <>
+      {item.preview && <PreviewBanner draft={item.isDraft} />}
       {/* Кейс живе на своїй закладці журналу, як About і Contact. */}
       <Bookmarks
         items={getBookmarkItems(cases, "case")}

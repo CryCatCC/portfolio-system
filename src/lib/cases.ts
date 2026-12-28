@@ -1,4 +1,5 @@
 import { createReader } from "@keystatic/core/reader";
+import { draftMode } from "next/headers";
 import keystaticConfig from "../../keystatic.config";
 import { toRenderableTree } from "./caseMarkdoc";
 import { imageSizeOf } from "./imageSize";
@@ -49,14 +50,24 @@ export async function getVisibleCases(): Promise<CaseSummary[]> {
     .sort((a, b) => a.order - b.order);
 }
 
-/** Кейс з текстом за адресою, або `null`, якщо такого немає чи він у чернетках (тоді сторінка дає 404). */
+/**
+ * Кейс з текстом за адресою, або `null`, якщо такого немає чи він у чернетках (тоді сторінка дає «не знайдено»).
+ *
+ * Виняток: у режимі превʼю чернеток (`draftMode`, його вмикає лише власниця через `/api/preview`)
+ * чернетка повертається. `draftMode().isEnabled` можна читати всередині `"use cache"`, а коли превʼю
+ * ввімкнене, Next не бере результат із кешу, тож чернетка завжди свіжа.
+ * Списки (`getVisibleCases`) чернеток не містять ніколи, навіть у превʼю.
+ */
 export async function getCase(slug: string) {
   "use cache";
+  const { isEnabled: preview } = await draftMode();
   const entry = await reader.collections.work.read(slug);
-  if (!entry || entry.draft) return null;
+  if (!entry || (entry.draft && !preview)) return null;
   const { node } = await entry.content();
   return {
     slug,
+    isDraft: entry.draft,
+    preview,
     title: entry.slug,
     role: entry.role,
     year: entry.year ?? 0,
