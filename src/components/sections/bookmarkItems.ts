@@ -8,6 +8,14 @@ const tones: Record<string, BookmarkTone> = {
   "cultural-map": "map",
 };
 
+// Короткі назви закладок з макета: назви кейсів довші й не вмістилися б у рядок закладок.
+// Невідома адреса бере назву кейса до двокрапки.
+const names: Record<string, string> = {
+  "flower-shop": "Flower Shop",
+  recipes: "Recipes",
+  "cultural-map": "Cultural Map",
+};
+
 /**
  * Закладки журналу: About, по одній закладці на кожен опублікований кейс, Contact.
  * Чернетки закладки не мають, бо `cases` містить лише опубліковані кейси.
@@ -20,8 +28,8 @@ export function getBookmarkItems(cases: CaseSummary[], from: "home" | "case" = "
   return [
     { label: "About", href: `${prefix}#about`, tone: "line" },
     ...cases.map((item) => ({
-      // «03. Cultural Map»: номер за полем порядку, назва до двокрапки.
-      label: `${String(item.order).padStart(2, "0")}. ${item.title.split(":")[0]}`,
+      // «03. Cultural Map»: номер за полем порядку і коротка назва.
+      label: `${String(item.order).padStart(2, "0")}. ${names[item.slug] ?? item.title.split(":")[0]}`,
       href: `/work/${item.slug}`,
       tone: tones[item.slug] ?? ("line" as const),
     })),
