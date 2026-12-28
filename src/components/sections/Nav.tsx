@@ -17,10 +17,8 @@ const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-
 export function Nav() {
   const hash = useHash();
   const pathname = usePathname();
-  // «Work» активне на блоці робіт головної (`/#work`) і на сторінках /work та /work/<кейс>.
-  const onWork = pathname.startsWith("/work") || (pathname === "/" && hash === "work");
-  // Імʼя активне на обкладинці, тобто коли хеш не веде на About, Work чи Contact.
-  const onCover = pathname === "/" && hash !== "about" && hash !== "contact" && hash !== "work";
+  // Імʼя активне на обкладинці: на головній, коли хеш не веде на About чи Contact. На сторінках кейсів воно не активне.
+  const onCover = pathname === "/" && hash !== "about" && hash !== "contact";
   const [language, setLanguage] = useState<Language>("en");
 
   // Меню відкрите, поки не змінився хеш: нова сторінка закриває його без ефекту.
@@ -80,13 +78,6 @@ export function Nav() {
         onClick={onMenuClick}
         className={`${open ? "flex" : "hidden lg:flex"} absolute inset-x-0 top-full flex-col gap-4 border border-line bg-surface p-4 lg:static lg:ml-auto lg:flex-row lg:items-center lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0`}
       >
-        <Link
-          href="/#work"
-          aria-current={onWork ? "page" : undefined}
-          className={`text-label text-ink underline-offset-4 hover:underline max-lg:py-3 ${onWork ? "underline" : ""} ${focusRing}`}
-        >
-          Work
-        </Link>
         <LanguageSwitch value={language} onChange={setLanguage} />
         <Button href="/#contact" arrow className="max-lg:py-4">
           Let&apos;s talk

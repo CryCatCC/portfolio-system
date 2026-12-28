@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useRef, type MouseEvent } from "react";
 import { submitContact } from "@/app/actions";
-import { Bookmarks } from "@/components/Bookmarks";
+import { Bookmarks, type BookmarkItem } from "@/components/Bookmarks";
 import { Button } from "@/components/Button";
 import { Field } from "@/components/Field";
 import { SocialButton } from "@/components/SocialButton";
@@ -17,7 +17,6 @@ import {
   type ContactField,
   type ContactState,
 } from "@/lib/contactForm";
-import { bookmarkItems } from "./bookmarkItems";
 
 const fieldIds: Record<ContactField, string> = {
   name: "contact-name",
@@ -30,7 +29,7 @@ const fieldOrder: ContactField[] = ["name", "email", "message"];
 const soon = "Coming soon.";
 
 /** Контакти: остання сторінка журналу, картка-відповідь. Заявку надсилає серверна функція `submitContact`. */
-export function Contact() {
+export function Contact({ bookmarks }: { bookmarks: BookmarkItem[] }) {
   const summaryRef = useRef<HTMLDivElement>(null);
 
   const [state, formAction, pending] = useActionState(
@@ -68,7 +67,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="mx-auto flex min-h-0 w-full max-w-content flex-1 flex-col gap-8 py-4">
-      <Bookmarks items={bookmarkItems} activeHref="#contact" label="Portfolio sections" className="max-w-105" />
+      <Bookmarks items={bookmarks} activeHref="#contact" label="Portfolio sections" className="max-w-105" />
 
       <div className="grid gap-8 lg:grid-cols-2">
         <section id="contact-intro" aria-labelledby="contact-intro-title" className="flex shrink-0 flex-col gap-4">

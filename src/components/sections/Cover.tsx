@@ -1,13 +1,12 @@
 import Image from "next/image";
-import { Bookmarks } from "@/components/Bookmarks";
+import { Bookmarks, type BookmarkItem } from "@/components/Bookmarks";
 import { Button } from "@/components/Button";
 import { SocialButton } from "@/components/SocialButton";
 import coverMagazine from "@/assets/cover-magazine.webp";
 import { CONTACT_EMAIL } from "@/lib/contactForm";
-import { bookmarkItems } from "./bookmarkItems";
 
 /** Обкладинка: перша сторінка журналу. */
-export function Cover() {
+export function Cover({ bookmarks }: { bookmarks: BookmarkItem[] }) {
   return (
     <section
       id="cover"
@@ -39,7 +38,7 @@ export function Cover() {
       </div>
 
       <div className="flex w-full max-w-105 flex-col">
-        <Bookmarks items={bookmarkItems} label="Portfolio sections" className="lg:overflow-visible" />
+        <Bookmarks items={bookmarks} label="Portfolio sections" className="lg:overflow-visible" />
         <div className="relative aspect-magazine">
           <Image
             src={coverMagazine}

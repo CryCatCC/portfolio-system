@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { Button } from "@/components/Button";
+import { Bookmarks } from "@/components/Bookmarks";
+import { getBookmarkItems } from "@/components/sections/bookmarkItems";
 import { CaseBody } from "@/components/sections/CaseBody";
 import { CaseGrid } from "@/components/sections/CaseGrid";
 import { getCase, getVisibleCases } from "@/lib/cases";
@@ -52,15 +53,18 @@ async function CaseContent({ params }: { params: PageProps<"/work/[slug]">["para
   // Чернетка й невідома адреса однаково дають «не знайдено».
   if (!item) notFound();
 
-  const others = (await getVisibleCases()).filter((other) => other.slug !== slug);
+  const cases = await getVisibleCases();
+  const others = cases.filter((other) => other.slug !== slug);
 
   return (
     <>
-      <div className="w-40 max-w-full shrink-0">
-        <Button href="/work" variant="secondary" fullWidth>
-          All work
-        </Button>
-      </div>
+      {/* Кейс живе на своїй закладці журналу, як About і Contact. */}
+      <Bookmarks
+        items={getBookmarkItems(cases, "case")}
+        activeHref={`/work/${slug}`}
+        label="Portfolio sections"
+        className="max-w-105 shrink-0"
+      />
 
       <article className="flex flex-col gap-8">
         <header className="flex flex-col gap-4">

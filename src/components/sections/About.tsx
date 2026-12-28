@@ -1,5 +1,4 @@
-import { Bookmarks } from "@/components/Bookmarks";
-import { bookmarkItems } from "./bookmarkItems";
+import { Bookmarks, type BookmarkItem } from "@/components/Bookmarks";
 
 const facts = [
   "I design in Figma.",
@@ -10,10 +9,10 @@ const facts = [
 ];
 
 /** Про мене: сторінка журналу. Секції зверху вниз: вступ, досвід, кілька фактів, заклик. */
-export function About() {
+export function About({ bookmarks }: { bookmarks: BookmarkItem[] }) {
   return (
     <section id="about" className="mx-auto flex min-h-0 w-full max-w-content flex-1 flex-col gap-8 py-4">
-      <Bookmarks items={bookmarkItems} activeHref="#about" label="Portfolio sections" className="max-w-105 shrink-0" />
+      <Bookmarks items={bookmarks} activeHref="#about" label="Portfolio sections" className="max-w-105 shrink-0" />
 
       <div className="grid gap-8 lg:grid-cols-2">
       <div className="flex flex-col gap-8">
