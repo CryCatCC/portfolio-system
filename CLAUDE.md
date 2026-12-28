@@ -56,7 +56,7 @@
 
 - `Button`: `variant` primary/secondary, `size` md/lg, `arrow`, `fullWidth`, `href` (стає посиланням), `disabled` + `disabledReason`. Hover: primary стає прозорою з межею `ink`, secondary чорною з текстом `canvas`.
 - `Field`: підпис над полем, `multiline` (textarea), `error` + `errorMessage` (з прихованим префіксом `errorPrefix`), власний `id`, `autoComplete`, `disabled`. Hover: межа `ink`; помилка: `danger`.
-- `Card`: посилання з обкладинкою (`aspect-cover`), `label`, `title`, `description`, `cover`. Hover: рамка `ink`.
+- `Card`: посилання з обкладинкою (`aspect-cover`), `label`, `title`, `description`, `tags`, `actionLabel`, `cover`. Hover: рамка `ink`.
 - `SocialButton`: кругла 40 px, `icon` mail/linkedin/behance, `label` обовʼязковий.
 - `LanguageSwitch`: `value` en/ua, `onChange`. Переклад тексту сторінка ще не робить.
 - `Bookmarks`: `items` (`label`, `href`, `tone` line/flower/recipes/map, `disabled` + `disabledReason`), `activeHref`. Висота рядка фіксована, на вузькому екрані прокручується.
@@ -91,6 +91,12 @@
 - Чернетки кейсів і підготовлені картинки (до завантаження в адмінку): `docs/cases/*.md` і `src/assets/cases/<кейс>/`. Це вихідні файли, на сайт вони не йдуть.
 - Два кореневі layout через route groups, адреси сторінок не змінюються: `src/app/(site)/layout.tsx` для сайту (шапка, футер, шрифт, `globals.css`) і `src/app/(admin)/layout.tsx` для адмінки (голі `html` і `body`, без стилів сайту). Сторінка адмінки: `src/app/(admin)/keystatic/`, API: `src/app/(admin)/api/keystatic/[...params]/route.ts`.
 - Спільні файли лишаються в `src/app`: `globals.css`, `fonts.ts`, `actions.ts` (на них посилаються Storybook і форма). Нові сторінки сайту клади в `src/app/(site)/`.
+- Сторінки кейсів: `/work` (`src/app/(site)/work/page.tsx`) і `/work/[slug]` (`src/app/(site)/work/[slug]/page.tsx`), блок «Selected work» на головній (`src/components/sections/Work.tsx`, сторінка журналу `#work`, четверта в порядку cover → about → work → contact). Дані кейсів лише через `src/lib/cases.ts`: `getVisibleCases()` (опубліковані, за полем `order`) і `getCase(slug)` (`null` для чернетки). Чернетки відсікаються тільки там, не додавай читання `content/work` деінде.
+- Адреса чернетки чи невідомого кейса дає сторінку «404 This page could not be found» з `noindex`. HTTP-статус при цьому 200, бо відповідь вже почала стрімитись до `notFound()` (так працюють Cache Components, див. `not-found.md` у документації Next). Вміст чернетки не віддається.
+- Читання файлів кейсів загорнуте в `"use cache"` (без цього сторінка не збирається статично). Змінений в адмінці кейс або прапорець `draft` видно на сайті після перезапуску `npm run dev` чи нової збірки.
+- Текст кейсу малюється з Markdoc: `src/lib/caseMarkdoc.ts` (дерево в JSON) і `src/components/sections/CaseBody.tsx` (компоненти). Картинкам `next/image` дають справжні `width` і `height` з файлу в `public/` (`src/lib/imageSize.ts`, пакет `image-size`), тому картинки будь-яких пропорцій не ламають верстку.
+- Блоки «Other work» під кейсом і список беруть картки з `src/components/sections/CaseGrid.tsx` (компонент `Card`). Тексти сторінок англійською, як і решта сайту.
+- Пункт «Work» у шапці веде на `/#work` (блок на головній з кнопкою «All work» на `/work`). Нижня стрічка знає про `Work`: на `/work` і `/work/<кейс>` показує «03 — Work».
 - Збірка проходить без `Suspense` навколо адмінки. Якщо колись впаде на `/keystatic` з помилкою про Suspense, у layout адмінки загорни компонент з `await connection()` (`next/server`) у `<Suspense>`.
 
 ## Форма заявки

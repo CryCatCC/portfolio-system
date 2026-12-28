@@ -1,0 +1,104 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { Button } from "@/components/Button";
+import { CaseBody } from "@/components/sections/CaseBody";
+import { CaseGrid } from "@/components/sections/CaseGrid";
+import { getCase, getVisibleCases } from "@/lib/cases";
+
+// Збираємо лише опубліковані кейси. Чернетка сюди не потрапляє.
+export async function generateStaticParams() {
+  const cases = await getVisibleCases();
+  // З Cache Components потрібен хоча б один параметр. Коли опублікованих кейсів немає,
+  // віддаємо адресу-заглушку: вона теж дає «не знайдено», бо такого кейса немає.
+  if (cases.length === 0) return [{ slug: "not-published" }];
+  return cases.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const item = await getCase(slug);
+  if (!item) return {};
+  return {
+    title: item.title,
+    description: item.summary,
+    openGraph: {
+      title: item.title,
+      description: item.summary,
+      type: "article",
+      images: item.ogImage ? [{ url: item.ogImage, width: 1200, height: 630 }] : undefined,
+    },
+  };
+}
+
+// params читаємо всередині <Suspense>: так Next збирає статичну оболонку сторінки заздалегідь.
+export default function CasePage({ params }: PageProps<"/work/[slug]">) {
+  return (
+    <main
+      tabIndex={0}
+      className="mx-auto flex min-h-0 w-full max-w-content flex-1 flex-col gap-8 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:overflow-y-auto"
+    >
+      <Suspense fallback={<p className="text-body text-ink-muted">Loading the case…</p>}>
+        <CaseContent params={params} />
+      </Suspense>
+    </main>
+  );
+}
+
+async function CaseContent({ params }: { params: PageProps<"/work/[slug]">["params"] }) {
+  const { slug } = await params;
+  const item = await getCase(slug);
+  // Чернетка й невідома адреса однаково дають «не знайдено».
+  if (!item) notFound();
+
+  const others = (await getVisibleCases()).filter((other) => other.slug !== slug);
+
+  return (
+    <>
+      <div className="w-40 max-w-full shrink-0">
+        <Button href="/work" variant="secondary" fullWidth>
+          All work
+        </Button>
+      </div>
+
+      <article className="flex flex-col gap-8">
+        <header className="flex flex-col gap-4">
+          <p className="text-caption uppercase text-ink-muted">
+            {item.role} · {item.year}
+          </p>
+          <h1 className="max-w-prose text-heading text-ink">{item.title}</h1>
+          <ul className="flex flex-wrap gap-2">
+            {item.tags.map((tag) => (
+              <li key={tag} className="border border-line px-2 text-caption uppercase text-ink-muted">
+                {tag}
+              </li>
+            ))}
+          </ul>
+          <p className="max-w-prose text-lead text-ink-muted">{item.summary}</p>
+        </header>
+
+        <Image
+          src={item.cover.src}
+          alt={item.coverAlt}
+          width={item.cover.width}
+          height={item.cover.height}
+          sizes="(min-width: 64rem) 1050px, 100vw"
+          priority
+          className="h-auto w-full max-w-full border border-line"
+        />
+
+        <CaseBody tree={item.body} />
+      </article>
+
+      {others.length > 0 && (
+        <section aria-labelledby="other-work-title" className="flex flex-col gap-6 border-t border-line pt-8">
+          <h2 id="other-work-title" className="text-heading text-ink">
+            Other work
+          </h2>
+          <CaseGrid cases={others} />
+        </section>
+      )}
+    </>
+  );
+}

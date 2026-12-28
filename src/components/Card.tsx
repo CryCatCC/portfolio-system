@@ -9,8 +9,12 @@ export type CardProps = {
   description: string;
   /** Номер або мітка над назвою, наприклад `01`. */
   label?: string;
+  /** Короткі мітки проєкту, наприклад платформа чи тип. Показуються під описом. */
+  tags?: readonly string[];
   /** Куди веде картка. */
   href: string;
+  /** Напис внизу картки. */
+  actionLabel?: string;
   /** Обкладинка роботи. Без неї показується порожня заливка `line`. */
   cover?: StaticImageData;
   /** Опис обкладинки для скрінрідера. Порожній, якщо картинка суто декоративна. */
@@ -30,7 +34,9 @@ export function Card({
   title,
   description,
   label,
+  tags,
   href,
+  actionLabel = "Відкрити кейс",
   cover,
   coverAlt = "",
   disabled = false,
@@ -58,9 +64,18 @@ export function Card({
         {label && <p className="text-caption uppercase text-ink-muted">{label}</p>}
         <h3 className={`text-lead ${strong}`}>{title}</h3>
         <p className="text-body text-ink-muted">{description}</p>
+        {tags && tags.length > 0 && (
+          <ul className="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <li key={tag} className="border border-line px-2 text-caption uppercase text-ink-muted">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-      <span className={`flex items-center justify-between text-button uppercase ${strong}`}>
-        Відкрити кейс
+      <span className={`mt-auto flex items-center justify-between text-button uppercase ${strong}`}>
+        {actionLabel}
         <svg
           aria-hidden="true"
           viewBox="0 0 16 16"
