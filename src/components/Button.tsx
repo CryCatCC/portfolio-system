@@ -19,7 +19,7 @@ export type ButtonProps = Omit<ComponentPropsWithoutRef<"button">, "disabled"> &
 };
 
 const base =
-  "inline-flex items-center gap-2 border rounded-control text-button uppercase transition duration-200 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex items-center gap-2 border rounded-control text-button uppercase transition duration-200 ease-out motion-reduce:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const variants = {
   primary:

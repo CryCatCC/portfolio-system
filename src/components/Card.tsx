@@ -27,7 +27,7 @@ export type CardProps = {
 };
 
 const base =
-  "group flex flex-col gap-4 border bg-surface p-4 rounded-card transition duration-200 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "group flex flex-col gap-4 border bg-surface p-4 rounded-card transition duration-200 ease-out motion-reduce:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /** Картка роботи: обкладинка, назва, одне речення і перехід у кейс. */
 export function Card({
@@ -56,7 +56,7 @@ export function Card({
             alt={coverAlt}
             fill
             sizes="(min-width: 64rem) 33vw, 100vw"
-            className={`object-cover transition-transform duration-300 ease-out motion-reduce:transition-none ${disabled ? "" : "group-hover:scale-105 group-focus-visible:scale-105"}`}
+            className={`object-cover transition-transform duration-300 ease-out ${disabled ? "" : "group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100"}`}
           />
         )}
       </div>

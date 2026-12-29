@@ -8,6 +8,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
  *   data-reveal="list"   список: його <li> виходять по черзі
  *   data-reveal="media"  фото розкривається згори вниз і трохи рухається за скролом (data-parallax на <img>)
  * Кожен елемент з'являється один раз. Одна поява 0,5–0,8 с.
+ * `reduce` (вимкнені анімації в системі): лише плавне проявлення, без зсувів, відсікання, паралаксу й малювання ліній.
  */
 
 const START = "top 88%";
@@ -35,12 +36,18 @@ const pick = (root: HTMLElement, selector: string) =>
 // Скрипт узяв елемент на себе: аварійний показ із CSS більше не потрібен.
 const own = (els: HTMLElement[]) => els.forEach((el) => (el.style.animation = "none"));
 
-function drawLine(el: HTMLElement) {
+function drawLine(el: HTMLElement, reduce: boolean) {
+  if (reduce) {
+    // Лінія з'являється повністю й лише проявляється, не малюється.
+    gsap.set(el, { "--line": 1 });
+    gsap.fromTo(el, { "--line-o": 0 }, { "--line-o": 1, duration: 0.6, ease: "none" });
+    return;
+  }
   gsap.fromTo(el, { "--line": 0 }, { "--line": 1, duration: 0.8, ease: "power2.inOut" });
 }
 
 /** Рядки й картки: ті, що потрапили в екран разом, виходять по черзі. */
-export function revealItems(items: HTMLElement[], scroller: Scroller) {
+export function revealItems(items: HTMLElement[], scroller: Scroller, reduce = false) {
   if (items.length === 0) return;
   own(items);
   ScrollTrigger.batch(items, {
@@ -51,10 +58,10 @@ export function revealItems(items: HTMLElement[], scroller: Scroller) {
     onEnter: (batch) => {
       gsap.fromTo(
         batch,
-        { opacity: 0, y: 24 },
+        { opacity: 0, ...(reduce ? {} : { y: 24 }) },
         {
           opacity: 1,
-          y: 0,
+          ...(reduce ? {} : { y: 0 }),
           duration: 0.6,
           ease: "power3.out",
           // Одна за одною: 0,15 с між елементами, а довга група не розтягується більше ніж на 0,45 с.
@@ -64,14 +71,25 @@ export function revealItems(items: HTMLElement[], scroller: Scroller) {
           onComplete: () => gsap.set(batch, { clearProps: "transform" }),
         },
       );
-      (batch as HTMLElement[]).filter((el) => el.hasAttribute("data-reveal-line")).forEach(drawLine);
+      (batch as HTMLElement[]).filter((el) => el.hasAttribute("data-reveal-line")).forEach((el) => drawLine(el, reduce));
     },
   });
 }
 
 /** Фото: розкривається згори вниз, потім трохи рухається за скролом. `bleed`: зображення виступає за свою рамку. */
-export function revealMedia(el: HTMLElement, scroller: Scroller, bleed = false) {
+export function revealMedia(el: HTMLElement, scroller: Scroller, bleed = false, reduce = false) {
   own([el]);
+  if (reduce) {
+    // Без руху: просто проявлення, без відсікання й паралаксу.
+    ScrollTrigger.create({
+      trigger: el,
+      scroller,
+      start: START,
+      once: true,
+      onEnter: () => gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "none" }),
+    });
+    return;
+  }
   const open = bleed ? "inset(-10% -20% -10% -20%)" : "inset(0% 0% 0% 0%)";
   ScrollTrigger.create({
     trigger: el,
@@ -106,7 +124,7 @@ export function revealMedia(el: HTMLElement, scroller: Scroller, bleed = false) 
   }
 }
 
-function revealTitle(title: HTMLElement, scroller: Scroller) {
+function revealTitle(title: HTMLElement, scroller: Scroller, reduce: boolean) {
   const words = pick(title, "[data-reveal-word]");
   if (words.length === 0) return;
   own(words);
@@ -118,10 +136,10 @@ function revealTitle(title: HTMLElement, scroller: Scroller) {
     onEnter: () => {
       gsap.fromTo(
         words,
-        { opacity: 0, y: 24 },
+        { opacity: 0, ...(reduce ? {} : { y: 24 }) },
         {
           opacity: 1,
-          y: 0,
+          ...(reduce ? {} : { y: 0 }),
           duration: 0.5,
           ease: "power3.out",
           stagger: { amount: Math.min(0.3, words.length * 0.05) },
@@ -132,9 +150,9 @@ function revealTitle(title: HTMLElement, scroller: Scroller) {
   });
 }
 
-function revealLine(line: HTMLElement, scroller: Scroller) {
+function revealLine(line: HTMLElement, scroller: Scroller, reduce: boolean) {
   own([line]);
-  ScrollTrigger.create({ trigger: line, scroller, start: START, once: true, onEnter: () => drawLine(line) });
+  ScrollTrigger.create({ trigger: line, scroller, start: START, once: true, onEnter: () => drawLine(line, reduce) });
 }
 
 /**
@@ -145,22 +163,25 @@ function revealLine(line: HTMLElement, scroller: Scroller) {
 export function setupReveal(root: HTMLElement, delay = 0) {
   const mm = gsap.matchMedia();
 
-  const run = () => {
+  const run = (reduce: boolean) => {
     const scroller = scrollerOf(root);
-    pick(root, '[data-reveal="title"]').forEach((title) => revealTitle(title, scroller));
-    pick(root, '[data-reveal="line"]').forEach((line) => revealLine(line, scroller));
-    revealItems(pick(root, '[data-reveal="item"], [data-reveal="list"] > li'), scroller);
-    pick(root, '[data-reveal="media"]').forEach((media) => revealMedia(media, scroller));
+    pick(root, '[data-reveal="title"]').forEach((title) => revealTitle(title, scroller, reduce));
+    pick(root, '[data-reveal="line"]').forEach((line) => revealLine(line, scroller, reduce));
+    revealItems(pick(root, '[data-reveal="item"], [data-reveal="list"] > li'), scroller, reduce);
+    pick(root, '[data-reveal="media"]').forEach((media) => revealMedia(media, scroller, false, reduce));
     ScrollTrigger.refresh();
   };
-  const build = () => {
-    if (delay > 0) gsap.delayedCall(delay, run);
-    else run();
-  };
 
-  // Окремо для вузьких екранів (скролиться вікно) і для lg (на кейсах скролиться `main`).
-  mm.add("(prefers-reduced-motion: no-preference) and (min-width: 64rem)", build);
-  mm.add("(prefers-reduced-motion: no-preference) and (max-width: 63.99rem)", build);
+  // Умови: ширина (на вузьких скролиться вікно, на lg у кейсах `main`) і вимкнені анімації.
+  // Обробник працює, коли збігається хоч одна, тому `wide` чи `narrow` є завжди.
+  mm.add(
+    { wide: "(min-width: 64rem)", narrow: "(max-width: 63.99rem)", reduce: "(prefers-reduced-motion: reduce)" },
+    (context) => {
+      const reduce = Boolean(context.conditions?.reduce);
+      if (delay > 0) gsap.delayedCall(delay, () => run(reduce));
+      else run(reduce);
+    },
+  );
 
   return mm;
 }

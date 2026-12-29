@@ -16,8 +16,10 @@ const pick = (root: HTMLElement, selector: string) =>
 export function playIntro(root: HTMLElement, onDone?: () => void) {
   const mm = gsap.matchMedia();
 
-  // Без руху нічого не робимо: CSS уже показує елементи.
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
+  // Користувачам із вимкненими анімаціями лишаємо тільки плавне проявлення: без зсувів і відсікання.
+  mm.add({ motion: "(prefers-reduced-motion: no-preference)", reduce: "(prefers-reduced-motion: reduce)" }, (context) => {
+    const reduce = Boolean(context.conditions?.reduce);
+    const shift = (y: number) => (reduce ? {} : { y });
     const scroller = scrollerOf(root);
     // Що нижче екрана, віддаємо скролу, решту грає вихід.
     const onScreen = (els: HTMLElement[]) => {
@@ -29,9 +31,9 @@ export function playIntro(root: HTMLElement, onDone?: () => void) {
     const buttons = onScreen(pick(root, '[data-intro="actions"]'));
     const photos = onScreen(pick(root, '[data-intro="media"]'));
     const covers = onScreen(pick(root, '[data-intro="magazine"]'));
-    revealItems([...labels.lower, ...texts.lower, ...buttons.lower], scroller);
-    photos.lower.forEach((el) => revealMedia(el, scroller));
-    covers.lower.forEach((el) => revealMedia(el, scroller, true));
+    revealItems([...labels.lower, ...texts.lower, ...buttons.lower], scroller, reduce);
+    photos.lower.forEach((el) => revealMedia(el, scroller, false, reduce));
+    covers.lower.forEach((el) => revealMedia(el, scroller, true, reduce));
 
     const label = labels.shown;
     const words = pick(root, "[data-intro-word]");
@@ -52,23 +54,27 @@ export function playIntro(root: HTMLElement, onDone?: () => void) {
     });
 
     if (label.length) {
-      tl.fromTo(label, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 0);
+      tl.fromTo(label, { opacity: 0, ...shift(12) }, { opacity: 1, ...shift(0), duration: 0.5 }, 0);
     }
     if (words.length) {
       tl.fromTo(
         words,
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.6, stagger: { amount: Math.min(0.4, words.length * 0.05) } },
+        { opacity: 0, ...shift(16) },
+        { opacity: 1, ...shift(0), duration: 0.6, stagger: { amount: Math.min(0.4, words.length * 0.05) } },
         0,
       );
     }
     if (text.length) {
-      tl.fromTo(text, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.1 }, 0.35);
+      tl.fromTo(text, { opacity: 0, ...shift(12) }, { opacity: 1, ...shift(0), duration: 0.5, stagger: 0.1 }, 0.35);
     }
     if (actions.length) {
-      tl.fromTo(actions, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.1 }, 0.5);
+      tl.fromTo(actions, { opacity: 0, ...shift(12) }, { opacity: 1, ...shift(0), duration: 0.5, stagger: 0.1 }, 0.5);
     }
-    if (media.length) {
+    if (reduce) {
+      // Без руху фото й обкладинка просто проявляються.
+      const photos = [...media, ...magazine];
+      if (photos.length) tl.fromTo(photos, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "none" }, 0.45);
+    } else if (media.length) {
       // Фото розкривається згори вниз: нижній край відсікання опускається до кінця.
       tl.fromTo(
         media,
@@ -77,7 +83,7 @@ export function playIntro(root: HTMLElement, onDone?: () => void) {
         0.45,
       );
     }
-    if (magazine.length) {
+    if (!reduce && magazine.length) {
       // Згори вниз: нижній край відсікання опускається. Краї з мінусом, бо обкладинка
       // трохи виступає за свою колонку, і наприкінці вона не мусить «стрибнути».
       tl.fromTo(

@@ -33,7 +33,7 @@ const tones: Record<BookmarkTone, string> = {
 };
 
 const base =
-  "block whitespace-nowrap px-2 pb-2 text-tab transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "block whitespace-nowrap px-2 pb-2 text-tab transition-all motion-reduce:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /** Закладки журналу: навігація між сторінками-розділами. Висота рядка фіксована, тому активна чи наведена закладка не зсуває те, що під нею. На вузькому екрані прокручуються вбік. */
 export function Bookmarks({ items, activeHref, label = "Sections", className = "" }: BookmarksProps) {
@@ -66,7 +66,7 @@ export function Bookmarks({ items, activeHref, label = "Sections", className = "
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`${base} ${active ? "pt-4" : "pt-2 hover:pt-3"} ${tones[item.tone]}`}
+                  className={`${base} ${active ? "pt-4" : "pt-2 hover:pt-3 motion-reduce:hover:pt-2"} ${tones[item.tone]}`}
                 >
                   {item.label}
                 </Link>

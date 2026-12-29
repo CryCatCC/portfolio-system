@@ -87,7 +87,8 @@ body {
 /* Intro of the first screen (src/lib/intro.ts). The marked elements are hidden by CSS
    from the very first paint, so nothing flashes before GSAP starts; GSAP then reveals
    them. If the script never runs, the failsafe shows everything after 4 s. Without
-   motion (reduced motion, no scripting) the content is simply visible. */
+   scripting the content is simply visible. With reduced motion GSAP still fades the
+   elements in, but without any movement (no offsets, clip or scale). */
 [data-intro],
 [data-intro-word] {
   opacity: 0;
@@ -100,7 +101,7 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce), (scripting: none) {
+@media (scripting: none) {
   [data-intro],
   [data-intro-word] {
     opacity: 1;
@@ -147,6 +148,7 @@ body {
   background: var(--color-line);
   transform-origin: left;
   transform: scaleX(var(--line, 1));
+  opacity: var(--line-o, 1);
   pointer-events: none;
 }
 
@@ -165,7 +167,7 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce), (scripting: none) {
+@media (scripting: none) {
   [data-reveal-word],
   [data-reveal="item"],
   [data-reveal="media"],
