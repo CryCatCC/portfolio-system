@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { Magazine } from "@/components/Magazine";
 import { About } from "@/components/sections/About";
 import { getBookmarkItems } from "@/components/sections/bookmarkItems";
@@ -22,5 +23,9 @@ export default async function Home() {
     { id: "contact", content: <Contact bookmarks={bookmarks} /> },
   ];
 
-  return <Magazine pages={pages} />;
+  return (
+    <ViewTransition name="page" share="page-fade" default="none">
+      <Magazine pages={pages} />
+    </ViewTransition>
+  );
 }

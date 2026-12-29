@@ -181,3 +181,29 @@ body {
     --line: 1;
   }
 }
+
+/* Page crossfade (React <ViewTransition name="page"> in every page.tsx).
+   Only the page content fades; the header and the footer ribbon stay in place. The group
+   does not animate its size, so pages of different heights simply swap while fading. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(page) {
+  animation: none;
+}
+
+::view-transition-old(page),
+::view-transition-new(page) {
+  animation-duration: 250ms;
+  animation-timing-function: ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

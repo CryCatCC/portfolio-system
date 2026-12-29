@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { Bookmarks } from "@/components/Bookmarks";
 import { getBookmarkItems } from "@/components/sections/bookmarkItems";
 import { IntroScope } from "@/components/sections/IntroScope";
@@ -16,6 +17,7 @@ export default async function WorkPage() {
   const cases = await getVisibleCases();
 
   return (
+    <ViewTransition name="page" share="page-fade" default="none">
     <main
       tabIndex={0}
       className="mx-auto flex min-h-0 w-full max-w-content flex-1 flex-col gap-8 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:overflow-y-auto"
@@ -33,5 +35,6 @@ export default async function WorkPage() {
         )}
       </IntroScope>
     </main>
+    </ViewTransition>
   );
 }

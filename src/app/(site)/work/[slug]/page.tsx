@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import { Bookmarks } from "@/components/Bookmarks";
 import { getBookmarkItems } from "@/components/sections/bookmarkItems";
 import { CaseBody } from "@/components/sections/CaseBody";
@@ -38,6 +38,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 // params читаємо всередині <Suspense>: так Next збирає статичну оболонку сторінки заздалегідь.
 export default function CasePage({ params }: PageProps<"/work/[slug]">) {
   return (
+    <ViewTransition name="page" share="page-fade" default="none">
     <main
       tabIndex={0}
       className="mx-auto flex min-h-0 w-full max-w-content flex-1 flex-col gap-8 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:overflow-y-auto"
@@ -46,6 +47,7 @@ export default function CasePage({ params }: PageProps<"/work/[slug]">) {
         <CaseContent params={params} />
       </Suspense>
     </main>
+    </ViewTransition>
   );
 }
 
