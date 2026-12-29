@@ -35,4 +35,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+export const Playground: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Стани в історії перемикай мишею й клавішею Tab. Наведення: primary стає прозорою з межею `ink`, secondary чорною з текстом `canvas`. Натискання: primary `line`, secondary `ink-muted`, кнопка стискається до 98 %. Фокус з клавіатури: контур `accent`. Усі переходи плавні, 200 мс, а при `prefers-reduced-motion` миттєві. Вимкнена кнопка (`disabled`) не реагує на наведення й натискання.",
+      },
+    },
+  },
+};

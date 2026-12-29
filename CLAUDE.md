@@ -61,6 +61,8 @@
 - `LanguageSwitch`: `value` en/ua, `onChange`. Переклад тексту сторінка ще не робить.
 - `Bookmarks`: `items` (`label`, `href`, `tone` line/flower/recipes/map, `disabled` + `disabledReason`), `activeHref`. Висота рядка фіксована, на вузькому екрані прокручується.
 
+Стани наведення, фокуса й натискання (`active:`) плавні, 200 мс (300 мс для обкладинки картки), чистим Tailwind без GSAP: `transition duration-200 ease-out motion-reduce:transition-none`, стискання при натисканні `active:scale-98` (картка `scale-99`), з `motion-reduce:active:scale-100`. Новому інтерактивному елементу давай ті самі класи.
+
 Усі мають видимий фокус (`focus-visible`, контур `accent`) і стан disabled через `aria-disabled` з `disabledReason` (у `Field` через `disabled`). Панель Accessibility у Storybook: 0 порушень на момент перевірки.
 
 ## Правила

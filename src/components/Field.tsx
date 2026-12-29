@@ -30,9 +30,9 @@ type MultiLineProps = FieldBaseProps &
 export type FieldProps = SingleLineProps | MultiLineProps;
 
 const control =
-  "w-full border bg-surface px-4 py-3 rounded-control text-body text-ink placeholder:text-ink-muted transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:border-line disabled:bg-canvas disabled:text-ink-muted";
+  "w-full border bg-surface px-4 py-3 rounded-control text-body text-ink placeholder:text-ink-muted transition duration-200 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:border-line disabled:bg-canvas disabled:text-ink-muted";
 
-const borderDefault = "border-ink-muted hover:border-ink";
+const borderDefault = "border-ink-muted hover:border-ink focus-visible:border-accent active:border-ink";
 const borderError = "border-danger";
 
 /** Текстове поле з підписом: однорядкове або багаторядкове (`multiline`). Використовуй для форм: імʼя, пошта, повідомлення. */

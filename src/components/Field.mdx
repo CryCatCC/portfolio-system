@@ -32,7 +32,9 @@ import * as FieldStories from './Field.stories';
 
 - **default.** Фон `surface`, межа `ink-muted`, текст `ink`, підказка `ink-muted`.
 - **hover.** Межа стає `ink`.
-- **focus.** Видимий контур `accent` з відступом.
+- **focus.** Видимий контур `accent` з відступом, межа `accent`.
+- **active (натискання).** Межа `ink`.
+- Переходи плавні, 200 мс (`transition duration-200`), при `prefers-reduced-motion` миттєві. Засобами Tailwind, без GSAP.
 - **заповнене.** Текст `ink`. Показується, коли задано `defaultValue` або користувач ввів текст.
 - **error.** Межа `danger`, під полем текст помилки кольору `danger`. Поле має `aria-invalid`, а текст помилки звʼязаний з ним через `aria-describedby` і починається з прихованого префікса («Помилка:»), тому скрінрідер читає його як помилку.
 - **disabled.** Фон `canvas`, межа `line`, текст `ink-muted`, поле недоступне для введення й для Tab.

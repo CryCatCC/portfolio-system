@@ -19,11 +19,13 @@ export type ButtonProps = Omit<ComponentPropsWithoutRef<"button">, "disabled"> &
 };
 
 const base =
-  "inline-flex items-center gap-2 border rounded-control text-button uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex items-center gap-2 border rounded-control text-button uppercase transition duration-200 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const variants = {
-  primary: "bg-ink text-canvas border-ink hover:bg-transparent hover:text-ink cursor-pointer",
-  secondary: "bg-transparent text-ink border-ink hover:bg-ink hover:text-canvas cursor-pointer",
+  primary:
+    "bg-ink text-canvas border-ink hover:bg-transparent hover:text-ink active:bg-line active:text-ink active:scale-98 motion-reduce:active:scale-100 cursor-pointer",
+  secondary:
+    "bg-transparent text-ink border-ink hover:bg-ink hover:text-canvas active:bg-ink-muted active:border-ink-muted active:text-canvas active:scale-98 motion-reduce:active:scale-100 cursor-pointer",
 } as const;
 
 const disabledStyle = "bg-line text-ink-muted border-line cursor-not-allowed";
