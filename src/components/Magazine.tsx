@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useGSAP } from "@/lib/gsap";
 import { playIntro } from "@/lib/intro";
+import { setupReveal } from "@/lib/reveal";
 import { useHash } from "./useHash";
 
 export type MagazinePage = {
@@ -21,7 +22,7 @@ export function Magazine({ pages }: MagazineProps) {
   const hash = useHash();
   const activeId = pages.some((page) => page.id === hash) ? hash : pages[0].id;
 
-  // Вихід першого екрана: кожна сторінка журналу грає його один раз, коли вперше стає видимою.
+  // Вихід першого екрана й поява при скролі: кожна сторінка журналу підключає їх один раз, коли вперше стає видимою.
   const mainRef = useRef<HTMLElement>(null);
   const started = useRef(new Set<string>());
   useGSAP(
@@ -29,10 +30,13 @@ export function Magazine({ pages }: MagazineProps) {
       const page = mainRef.current?.querySelector<HTMLElement>(`[data-page="${activeId}"]`);
       if (!page || started.current.has(activeId)) return;
       started.current.add(activeId);
-      const mm = playIntro(page);
+      const intro = playIntro(page);
+      // Поява при скролі: елементи, що вже на екрані, виходять після першого екрана.
+      const reveal = setupReveal(page, 0.5);
       return () => {
         started.current.clear();
-        mm.revert();
+        intro.revert();
+        reveal.revert();
       };
     },
     { dependencies: [activeId], scope: mainRef },

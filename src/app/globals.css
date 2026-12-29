@@ -107,3 +107,77 @@ body {
     animation: none;
   }
 }
+
+/* Scroll reveal (src/lib/reveal.ts). Same idea as the intro above: hidden by CSS,
+   shown by GSAP when the element scrolls into view. GSAP sets `animation: none` on the
+   elements it takes over; elements it never reached (the script failed) appear after 6 s. */
+[data-reveal-word],
+[data-reveal="item"],
+[data-reveal="media"],
+[data-reveal="list"] > li,
+[data-reveal="line"],
+[data-reveal-line] {
+  opacity: 0;
+  animation: reveal-failsafe 0.01s 6s forwards;
+}
+
+/* A line is drawn by the --line variable: 0 = nothing, 1 = full width. */
+[data-reveal="line"],
+[data-reveal-line] {
+  --line: 0;
+}
+
+/* A line container itself stays visible: only its line is drawn. */
+[data-reveal="line"] {
+  opacity: 1;
+}
+
+.reveal-line,
+.reveal-line-top {
+  position: relative;
+}
+
+.reveal-line::after,
+.reveal-line-top::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: left;
+  transform: scaleX(var(--line, 1));
+  pointer-events: none;
+}
+
+.reveal-line::after {
+  bottom: 0;
+}
+
+.reveal-line-top::before {
+  top: 0;
+}
+
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    --line: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  [data-reveal-word],
+  [data-reveal="item"],
+  [data-reveal="media"],
+  [data-reveal="list"] > li,
+  [data-reveal="line"],
+  [data-reveal-line] {
+    opacity: 1;
+    animation: none;
+  }
+
+  [data-reveal="line"],
+  [data-reveal-line] {
+    --line: 1;
+  }
+}

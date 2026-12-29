@@ -29,8 +29,8 @@ export function About({ bookmarks }: { bookmarks: BookmarkItem[] }) {
       </section>
 
       <section id="about-experience" aria-labelledby="about-experience-title" className="flex max-w-prose shrink-0 flex-col gap-4">
-        <h2 id="about-experience-title" data-intro="text" className="text-lead text-ink">
-          What I&apos;ve worked on
+        <h2 id="about-experience-title" data-reveal="title" className="text-lead text-ink">
+          <SplitWords text="What I've worked on" reveal />
         </h2>
         <p data-intro="text" className="text-body text-ink-muted">
           My three case studies are learning projects. I made each one on my own in Figma under a
@@ -43,12 +43,12 @@ export function About({ bookmarks }: { bookmarks: BookmarkItem[] }) {
 
       <div className="flex flex-col gap-8">
       <section id="about-facts" aria-labelledby="about-facts-title" className="flex shrink-0 flex-col gap-4">
-        <h2 id="about-facts-title" data-intro="text" className="text-lead text-ink">
-          A few facts about me
+        <h2 id="about-facts-title" data-reveal="title" className="text-lead text-ink">
+          <SplitWords text="A few facts about me" reveal />
         </h2>
-        <ul data-intro="text" className="flex flex-col border-t border-line">
+        <ul data-reveal="line" className="reveal-line-top flex flex-col">
           {facts.map((fact) => (
-            <li key={fact} className="border-b border-line py-3 text-body text-ink">
+            <li key={fact} data-reveal="item" data-reveal-line className="reveal-line py-3 text-body text-ink">
               {fact}
             </li>
           ))}

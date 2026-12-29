@@ -1,10 +1,12 @@
 import { gsap } from "@/lib/gsap";
+import { isOffscreen, revealItems, revealMedia, scrollerOf } from "@/lib/reveal";
 
 /*
  * Вихід першого екрана. Елементи розмічені атрибутами, порядок появи такий:
  * label, title (слова з data-intro-word), text, actions, media.
  * Обкладинка журналу (`magazine`) разом із закладками розкривається згори вниз.
  * Усе вкладається в 1,5 с. До старту елементи сховані в globals.css, тому екран не блимає.
+ * Елементи, що лежать нижче екрана, у вихід не беруть: їх показує скрол (src/lib/reveal.ts).
  */
 
 const pick = (root: HTMLElement, selector: string) =>
@@ -16,12 +18,27 @@ export function playIntro(root: HTMLElement, onDone?: () => void) {
 
   // Без руху нічого не робимо: CSS уже показує елементи.
   mm.add("(prefers-reduced-motion: no-preference)", () => {
-    const label = pick(root, '[data-intro="label"]');
+    const scroller = scrollerOf(root);
+    // Що нижче екрана, віддаємо скролу, решту грає вихід.
+    const onScreen = (els: HTMLElement[]) => {
+      const lower = els.filter((el) => isOffscreen(el, scroller));
+      return { shown: els.filter((el) => !lower.includes(el)), lower };
+    };
+    const labels = onScreen(pick(root, '[data-intro="label"]'));
+    const texts = onScreen(pick(root, '[data-intro="text"]'));
+    const buttons = onScreen(pick(root, '[data-intro="actions"]'));
+    const photos = onScreen(pick(root, '[data-intro="media"]'));
+    const covers = onScreen(pick(root, '[data-intro="magazine"]'));
+    revealItems([...labels.lower, ...texts.lower, ...buttons.lower], scroller);
+    photos.lower.forEach((el) => revealMedia(el, scroller));
+    covers.lower.forEach((el) => revealMedia(el, scroller, true));
+
+    const label = labels.shown;
     const words = pick(root, "[data-intro-word]");
-    const text = pick(root, '[data-intro="text"]');
-    const actions = pick(root, '[data-intro="actions"]');
-    const media = pick(root, '[data-intro="media"]');
-    const magazine = pick(root, '[data-intro="magazine"]');
+    const text = texts.shown;
+    const actions = buttons.shown;
+    const media = photos.shown;
+    const magazine = covers.shown;
     const all = [...label, ...words, ...text, ...actions, ...media, ...magazine];
     if (all.length === 0) return;
 

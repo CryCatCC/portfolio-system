@@ -101,16 +101,20 @@ async function CaseContent({ params }: { params: PageProps<"/work/[slug]">["para
 
         <CaseBody tree={item.body} />
       </article>
-      </IntroScope>
 
       {others.length > 0 && (
-        <section aria-labelledby="other-work-title" className="flex flex-col gap-6 border-t border-line pt-8">
-          <h2 id="other-work-title" className="text-heading text-ink">
-            Other work
+        <section
+          aria-labelledby="other-work-title"
+          data-reveal="line"
+          className="reveal-line-top flex flex-col gap-6 pt-8"
+        >
+          <h2 id="other-work-title" data-reveal="title" className="text-heading text-ink">
+            <SplitWords text="Other work" reveal />
           </h2>
           <CaseGrid cases={others} />
         </section>
       )}
+      </IntroScope>
     </>
   );
 }
