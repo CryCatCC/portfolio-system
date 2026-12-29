@@ -21,16 +21,17 @@ export default async function WorkPage() {
       className="mx-auto flex min-h-0 w-full max-w-content flex-1 flex-col gap-8 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:overflow-y-auto"
     >
       <Bookmarks items={getBookmarkItems(cases, "case")} label="Portfolio sections" className="max-w-105 shrink-0" />
+      {/* Область виходу охоплює й сітку: картки з'являються по черзі, коли вона заходить в екран. */}
       <IntroScope>
         <h1 className="text-heading text-ink">
           <SplitWords text="Selected work" />
         </h1>
+        {cases.length === 0 ? (
+          <p className="text-body text-ink-muted">No case studies are published yet.</p>
+        ) : (
+          <CaseGrid cases={cases} />
+        )}
       </IntroScope>
-      {cases.length === 0 ? (
-        <p className="text-body text-ink-muted">No case studies are published yet.</p>
-      ) : (
-        <CaseGrid cases={cases} />
-      )}
     </main>
   );
 }

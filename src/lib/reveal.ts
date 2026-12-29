@@ -57,7 +57,8 @@ export function revealItems(items: HTMLElement[], scroller: Scroller) {
           y: 0,
           duration: 0.6,
           ease: "power3.out",
-          stagger: { amount: 0.2 },
+          // Одна за одною: 0,15 с між елементами, а довга група не розтягується більше ніж на 0,45 с.
+          stagger: Math.min(0.15, 0.45 / Math.max(batch.length - 1, 1)),
           overwrite: true,
           // Інлайнову opacity лишаємо: без неї CSS знову сховав би елемент.
           onComplete: () => gsap.set(batch, { clearProps: "transform" }),
