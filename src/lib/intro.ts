@@ -3,6 +3,7 @@ import { gsap } from "@/lib/gsap";
 /*
  * Вихід першого екрана. Елементи розмічені атрибутами, порядок появи такий:
  * label, title (слова з data-intro-word), text, actions, media.
+ * Обкладинка журналу (`magazine`) разом із закладками розкривається знизу вгору.
  * Усе вкладається в 1,5 с. До старту елементи сховані в globals.css, тому екран не блимає.
  */
 
@@ -20,7 +21,8 @@ export function playIntro(root: HTMLElement, onDone?: () => void) {
     const text = pick(root, '[data-intro="text"]');
     const actions = pick(root, '[data-intro="actions"]');
     const media = pick(root, '[data-intro="media"]');
-    const all = [...label, ...words, ...text, ...actions, ...media];
+    const magazine = pick(root, '[data-intro="magazine"]');
+    const all = [...label, ...words, ...text, ...actions, ...media, ...magazine];
     if (all.length === 0) return;
 
     const tl = gsap.timeline({
@@ -40,14 +42,14 @@ export function playIntro(root: HTMLElement, onDone?: () => void) {
         words,
         { opacity: 0, y: 16 },
         { opacity: 1, y: 0, duration: 0.6, stagger: { amount: Math.min(0.4, words.length * 0.05) } },
-        0.1,
+        0,
       );
     }
     if (text.length) {
-      tl.fromTo(text, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.1 }, 0.45);
+      tl.fromTo(text, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.1 }, 0.35);
     }
     if (actions.length) {
-      tl.fromTo(actions, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.1 }, 0.65);
+      tl.fromTo(actions, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.1 }, 0.5);
     }
     if (media.length) {
       // Фото розкривається згори вниз: нижній край відсікання опускається до кінця.
@@ -55,7 +57,17 @@ export function playIntro(root: HTMLElement, onDone?: () => void) {
         media,
         { opacity: 1, clipPath: "inset(0% 0% 100% 0%)" },
         { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "power2.inOut" },
-        0.65,
+        0.45,
+      );
+    }
+    if (magazine.length) {
+      // Знизу вгору: верхній край відсікання піднімається. Краї з мінусом, бо обкладинка
+      // трохи виступає за свою колонку, і наприкінці вона не мусить «стрибнути».
+      tl.fromTo(
+        magazine,
+        { opacity: 1, clipPath: "inset(110% -20% -10% -20%)" },
+        { clipPath: "inset(-10% -20% -10% -20%)", duration: 1, ease: "power2.inOut" },
+        0.2,
       );
     }
   });

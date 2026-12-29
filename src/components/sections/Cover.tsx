@@ -39,7 +39,7 @@ export function Cover({ bookmarks }: { bookmarks: BookmarkItem[] }) {
         </div>
       </div>
 
-      <div className="flex w-full max-w-105 flex-col">
+      <div data-intro="magazine" className="flex w-full max-w-105 flex-col">
         <Bookmarks items={bookmarks} label="Portfolio sections" className="lg:overflow-visible" />
         <div className="relative aspect-magazine">
           <Image
@@ -47,7 +47,6 @@ export function Cover({ bookmarks }: { bookmarks: BookmarkItem[] }) {
             alt="Portfolio magazine cover: Tetiana CH, UI/UX designer, volume 01, 2026. Three phone screens show app projects."
             className="absolute -top-1/70 -left-2/50 h-auto w-8/7 max-w-none"
             priority
-            data-intro="media"
           />
         </div>
       </div>
