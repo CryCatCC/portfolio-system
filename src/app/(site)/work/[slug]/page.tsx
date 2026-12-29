@@ -5,6 +5,8 @@ import { Suspense } from "react";
 import { Bookmarks } from "@/components/Bookmarks";
 import { getBookmarkItems } from "@/components/sections/bookmarkItems";
 import { CaseBody } from "@/components/sections/CaseBody";
+import { IntroScope } from "@/components/sections/IntroScope";
+import { SplitWords } from "@/components/sections/SplitWords";
 import { CaseGrid } from "@/components/sections/CaseGrid";
 import { PreviewBanner } from "@/components/sections/PreviewBanner";
 import { getCase, getVisibleCases } from "@/lib/cases";
@@ -67,20 +69,23 @@ async function CaseContent({ params }: { params: PageProps<"/work/[slug]">["para
         className="max-w-105 shrink-0"
       />
 
+      <IntroScope>
       <article className="flex flex-col gap-8">
         <header className="flex flex-col gap-4">
-          <p className="text-caption uppercase text-ink-muted">
+          <p data-intro="label" className="text-caption uppercase text-ink-muted">
             {item.role} · {item.year}
           </p>
-          <h1 className="max-w-prose text-heading text-ink">{item.title}</h1>
-          <ul className="flex flex-wrap gap-2">
+          <h1 className="max-w-prose text-heading text-ink">
+            <SplitWords text={item.title} />
+          </h1>
+          <ul data-intro="actions" className="flex flex-wrap gap-2">
             {item.tags.map((tag) => (
               <li key={tag} className="border border-line px-2 text-caption uppercase text-ink-muted">
                 {tag}
               </li>
             ))}
           </ul>
-          <p className="max-w-prose text-lead text-ink-muted">{item.summary}</p>
+          <p data-intro="text" className="max-w-prose text-lead text-ink-muted">{item.summary}</p>
         </header>
 
         <Image
@@ -90,11 +95,13 @@ async function CaseContent({ params }: { params: PageProps<"/work/[slug]">["para
           height={item.cover.height}
           sizes="(min-width: 64rem) 1050px, 100vw"
           priority
+          data-intro="media"
           className="h-auto w-full max-w-full border border-line"
         />
 
         <CaseBody tree={item.body} />
       </article>
+      </IntroScope>
 
       {others.length > 0 && (
         <section aria-labelledby="other-work-title" className="flex flex-col gap-6 border-t border-line pt-8">

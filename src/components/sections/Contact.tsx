@@ -5,6 +5,7 @@ import { submitContact } from "@/app/actions";
 import { Bookmarks, type BookmarkItem } from "@/components/Bookmarks";
 import { Button } from "@/components/Button";
 import { Field } from "@/components/Field";
+import { SplitWords } from "@/components/sections/SplitWords";
 import { SocialButton } from "@/components/SocialButton";
 import {
   CONTACT_EMAIL,
@@ -72,9 +73,9 @@ export function Contact({ bookmarks }: { bookmarks: BookmarkItem[] }) {
       <div className="grid gap-8 lg:grid-cols-2">
         <section id="contact-intro" aria-labelledby="contact-intro-title" className="flex shrink-0 flex-col gap-4">
           <h1 id="contact-intro-title" className="text-heading text-ink">
-            Contact
+            <SplitWords text="Contact" />
           </h1>
-          <p className="text-lead text-ink-muted">
+          <p data-intro="text" className="text-lead text-ink-muted">
             Tell me about your project or contact directly via email. I reply within one business day.
           </p>
         </section>
@@ -89,7 +90,7 @@ export function Contact({ bookmarks }: { bookmarks: BookmarkItem[] }) {
           <SocialButton icon="behance" label="Behance" href="#contact" disabled disabledReason={soon} />
         </section>
 
-        <section id="contact-form" aria-label="Contact form" className="shrink-0">
+        <section id="contact-form" aria-label="Contact form" data-intro="media" className="shrink-0">
         <div className="flex w-full max-w-105 flex-col gap-6 md:mx-auto lg:mx-0">
           <div role="status" className={state.status === "success" ? "border border-line bg-surface p-6" : ""}>
             {state.status === "success" && <p className="text-body text-ink">{contactTexts.success}</p>}

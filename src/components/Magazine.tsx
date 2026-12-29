@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { useGSAP } from "@/lib/gsap";
+import { playIntro } from "@/lib/intro";
 import { useHash } from "./useHash";
 
 export type MagazinePage = {
@@ -19,6 +21,23 @@ export function Magazine({ pages }: MagazineProps) {
   const hash = useHash();
   const activeId = pages.some((page) => page.id === hash) ? hash : pages[0].id;
 
+  // Вихід першого екрана: кожна сторінка журналу грає його один раз, коли вперше стає видимою.
+  const mainRef = useRef<HTMLElement>(null);
+  const started = useRef(new Set<string>());
+  useGSAP(
+    () => {
+      const page = mainRef.current?.querySelector<HTMLElement>(`[data-page="${activeId}"]`);
+      if (!page || started.current.has(activeId)) return;
+      started.current.add(activeId);
+      const mm = playIntro(page);
+      return () => {
+        started.current.clear();
+        mm.revert();
+      };
+    },
+    { dependencies: [activeId], scope: mainRef },
+  );
+
   // Next після завантаження прокручує сторінку до якоря (`#about`) і ховає шапку на вузькому екрані.
   // Тому при кожній зміні сторінки, зокрема першій, повертаємось нагору після цієї прокрутки.
   useEffect(() => {
@@ -27,9 +46,9 @@ export function Magazine({ pages }: MagazineProps) {
   }, [activeId]);
 
   return (
-    <main className="flex min-h-0 flex-1 flex-col">
+    <main ref={mainRef} className="flex min-h-0 flex-1 flex-col">
       {pages.map((page) => (
-        <div key={page.id} hidden={page.id !== activeId} className="flex min-h-0 flex-1 flex-col">
+        <div key={page.id} data-page={page.id} hidden={page.id !== activeId} className="flex min-h-0 flex-1 flex-col">
           {page.content}
         </div>
       ))}

@@ -1,4 +1,5 @@
 import { Bookmarks, type BookmarkItem } from "@/components/Bookmarks";
+import { SplitWords } from "@/components/sections/SplitWords";
 
 const facts = [
   "I design in Figma.",
@@ -18,9 +19,9 @@ export function About({ bookmarks }: { bookmarks: BookmarkItem[] }) {
       <div className="flex flex-col gap-8">
       <section id="about-intro" aria-labelledby="about-intro-title" className="flex max-w-prose shrink-0 flex-col gap-6">
         <h1 id="about-intro-title" className="text-heading text-ink">
-          I design interfaces where new users don&apos;t get lost
+          <SplitWords text="I design interfaces where new users don't get lost" />
         </h1>
-        <p className="text-body text-ink-muted">
+        <p data-intro="text" className="text-body text-ink-muted">
           I&apos;m Tania, a junior UI/UX designer studying Computer Science. I design landing pages,
           apps and websites where people need to find information quickly and make a choice. My aim
           is to help users get from search to the right action without extra complexity.
@@ -28,10 +29,10 @@ export function About({ bookmarks }: { bookmarks: BookmarkItem[] }) {
       </section>
 
       <section id="about-experience" aria-labelledby="about-experience-title" className="flex max-w-prose shrink-0 flex-col gap-4">
-        <h2 id="about-experience-title" className="text-lead text-ink">
+        <h2 id="about-experience-title" data-intro="text" className="text-lead text-ink">
           What I&apos;ve worked on
         </h2>
-        <p className="text-body text-ink-muted">
+        <p data-intro="text" className="text-body text-ink-muted">
           My three case studies are learning projects. I made each one on my own in Figma under a
           mentor&apos;s guidance, and each took up to a month. In every project I went from audience
           and competitor research to wireframes, prototypes and final screens.
@@ -42,10 +43,10 @@ export function About({ bookmarks }: { bookmarks: BookmarkItem[] }) {
 
       <div className="flex flex-col gap-8">
       <section id="about-facts" aria-labelledby="about-facts-title" className="flex shrink-0 flex-col gap-4">
-        <h2 id="about-facts-title" className="text-lead text-ink">
+        <h2 id="about-facts-title" data-intro="text" className="text-lead text-ink">
           A few facts about me
         </h2>
-        <ul className="flex flex-col border-t border-line">
+        <ul data-intro="text" className="flex flex-col border-t border-line">
           {facts.map((fact) => (
             <li key={fact} className="border-b border-line py-3 text-body text-ink">
               {fact}

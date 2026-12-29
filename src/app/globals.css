@@ -83,3 +83,27 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
+
+/* Intro of the first screen (src/lib/intro.ts). The marked elements are hidden by CSS
+   from the very first paint, so nothing flashes before GSAP starts; GSAP then reveals
+   them. If the script never runs, the failsafe shows everything after 4 s. Without
+   motion (reduced motion, no scripting) the content is simply visible. */
+[data-intro],
+[data-intro-word] {
+  opacity: 0;
+  animation: intro-failsafe 0.01s 4s forwards;
+}
+
+@keyframes intro-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  [data-intro],
+  [data-intro-word] {
+    opacity: 1;
+    animation: none;
+  }
+}
