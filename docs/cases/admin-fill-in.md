@@ -57,6 +57,8 @@ I started with the audience, who orders flowers most often, and with competitor 
 [КАРТИНКА] form-wireframe-to-final.webp
 Alt: Order form wireframe on the left and the final design on the right
 
+Підпис (курсивом): Left: the wireframe of the order form, where the fields and their order were settled. Right: the final design with the same structure in the brand colours.
+
 ### Decision 2: approximate prices in the gallery
 
 Every bouquet is made to order, and its cost depends on the colours chosen. Exact prices would be misleading, so the gallery shows approximate prices and says that every order is priced individually. Visitors still get an idea of the budget before they ask.
@@ -64,12 +66,16 @@ Every bouquet is made to order, and its cost depends on the colours chosen. Exac
 [КАРТИНКА] gallery.webp
 Alt: Gallery of bouquets with approximate prices and category filters
 
+Підпис (курсивом): The gallery shows approximate prices and category filters, so visitors can judge the budget before they ask.
+
 ### Decision 3: a short order form
 
 The form asks only for what the florist needs to start: name, phone number, number of bouquets, approximate budget, occasion and a comment. Budget and occasion help to pick the flowers, and the rest keeps the form quick to fill in.
 
 [КАРТИНКА] delivery.webp
 Alt: Delivery section with three steps and a map of the delivery area
+
+Підпис (курсивом): Delivery in three steps and a map of the delivery area answer how and where a bouquet will arrive.
 
 ## Result
 
@@ -124,6 +130,8 @@ The app serves a home cook and a recipe contributor, and their goals differ. I m
 [КАРТИНКА] meal-plan-flow.webp
 Alt: User flow diagram for creating a meal plan
 
+Підпис (курсивом): The user flow for creating a meal plan, from entering the website to completing the plan.
+
 ### Decision 2: the home page starts with search
 
 Most visitors come to find a dish, so the home page leads with search under the line "Cook with pleasure, plan with ease!". Profile, planning and publishing come after that first step.
@@ -131,12 +139,16 @@ Most visitors come to find a dish, so the home page leads with search under the 
 [КАРТИНКА] mobile.webp
 Alt: Mobile screens of the home page with search and meal categories
 
+Підпис (курсивом): Mobile screens of the home page: search comes first, followed by meal categories.
+
 ### Decision 3: a meal plan calendar by day
 
 The meal plan lets users plan dishes day by day in a calendar, which is how people usually think about what to cook. I worked out the idea in wireframes of the key pages (profile, calendar, dish creation form) before moving to final screens.
 
 [КАРТИНКА] meal-plan-wireframe-to-final.webp
 Alt: Meal plan calendar wireframe on the left and the final design on the right
+
+Підпис (курсивом): Left: the wireframe of the meal plan calendar. Right: the final design with the same day-by-day layout.
 
 ## Result
 
@@ -185,6 +197,8 @@ I worked alone under the guidance of a mentor. I covered all three stages: disco
 [КАРТИНКА] process.webp
 Alt: Three stages of the work: discovery and analysis, UX and UI
 
+Підпис (курсивом): The three stages of the work and what each of them included.
+
 ## Key decisions
 
 ### Decision 1: the map is the main screen
@@ -193,6 +207,8 @@ Events were scattered because there was no single place to look at them. Putting
 
 [КАРТИНКА] event-flow.webp
 Alt: Screens for finding an event on the map and adding it to a route
+
+Підпис (курсивом): The path from the map to a route: find an event, open its page and add it to a route.
 
 ### Decision 2: quick sign-up by phone, Telegram or Viber
 
@@ -204,6 +220,8 @@ The events are about live experience, so the interface is built around photograp
 
 [КАРТИНКА] ui-kit.webp
 Alt: UI kit with the logo, colour palette and the Mukta typeface
+
+Підпис (курсивом): The UI kit with the logo, the colour palette and the Mukta typeface that keep the dark style consistent.
 
 ## Result
 
